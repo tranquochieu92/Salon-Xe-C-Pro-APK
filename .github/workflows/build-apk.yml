@@ -26,15 +26,18 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Capacitor & build Android project
+      - name: Install Capacitor, Generate App Icon & Build APK
         run: |
           npm install
           if [ ! -d "www" ]; then
             mkdir -p www
-            cp -f *.html *.js *.css *.json www/ 2>/dev/null || true
+            cp -f *.html *.js *.css *.json *.png www/ 2>/dev/null || true
           fi
           if [ ! -d "android" ]; then
             npx cap add android
+          fi
+          if [ -f "assets/icon.png" ]; then
+            npx capacitor-assets generate --android
           fi
           npx cap sync android
           cd android
