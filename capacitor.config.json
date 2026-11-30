@@ -1,13 +1,8 @@
 {
-  "appId": "com.hieuwill.salonh2",
-  "appName": "Salon Xe Cu",
+  "appId": "com.hieuwill.salonxecu",
+  "appName": "Salon Xe Cũ",
   "webDir": "www",
-  "bundledWebRuntime": false,
   "server": {
-    "androidScheme": "https",
-    "cleartext": true
-  },
-  "android": {
-    "allowMixedContent": true
+    "androidScheme": "https"
   }
 }
