@@ -1,0 +1,4657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#6d28d9" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Salon Xe Cũ Pro v2.3.3.7</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f3f9;
+    --surface-3: #e8ecf6;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --primary: #6d28d9;
+    --primary-600: #5b21b6;
+    --primary-700: #4c1d95;
+    --primary-soft: rgba(109, 40, 217, 0.10);
+    --primary-soft-2: rgba(109, 40, 217, 0.16);
+    --success: #059669;
+    --success-soft: rgba(5, 150, 105, 0.12);
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --info: #0284c7;
+    --info-soft: rgba(2, 132, 199, 0.12);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --nav-h: 64px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --container-max: 920px;
+    --content-px: 14px;
+    --vvh: 100dvh;
+    --kb-offset: 0px;
+    --accent-rgb: 109, 40, 217;
+    --accent-secondary: #4f46e5;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b0f19;
+    --surface: #131926;
+    --surface-2: #1a2234;
+    --surface-3: #222c42;
+    --text: #f8fafc;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --border: #242e44;
+    --border-strong: #33415f;
+    --primary: #8b5cf6;
+    --primary-600: #7c3aed;
+    --primary-700: #6d28d9;
+    --primary-soft: rgba(139, 92, 246, 0.16);
+    --primary-soft-2: rgba(139, 92, 246, 0.24);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.15);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --info: #38bdf8;
+    --info-soft: rgba(56, 189, 248, 0.15);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.65);
+    --accent-rgb: 139, 92, 246;
+    --accent-secondary: #6366f1;
+  }
+
+  /* Dynamic Fullscreen & External Display / Landscape Auto-Layout */
+  [data-display-mode="landscape"] {
+    --container-max: 1180px;
+    --content-px: 18px;
+  }
+
+  [data-display-mode="external"] {
+    --container-max: 1520px;
+    --content-px: 24px;
+    --nav-h: 68px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    width: 100%;
+    min-height: 100dvh;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  button:active {
+    transform: scale(0.985);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+    padding-top: calc(var(--safe-top) + 64px);
+    padding-bottom: calc(var(--safe-bottom) + var(--nav-h) + 88px);
+    max-width: var(--container-max);
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    transition: max-width 0.18s ease;
+  }
+
+  /* Top Header */
+  .top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding-top: var(--safe-top);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transform: translateZ(0);
+  }
+
+  .top-header-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    height: 62px;
+    padding: 0 var(--content-px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--accent-secondary));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.25);
+  }
+
+  .brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brand-meta {
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-3);
+  }
+
+  .icon-btn.active-mode {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: rgba(var(--accent-rgb), 0.35);
+  }
+
+  .icon-btn.spinning svg {
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .account-chip {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(var(--accent-rgb), 0.22);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 156px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .account-chip img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  /* Main Container */
+  .main-content {
+    padding: 12px var(--content-px) 16px;
+  }
+
+  .view-panel {
+    display: none;
+  }
+
+  .view-panel.active {
+    display: block;
+  }
+
+  /* Compact 2x2 Inventory KPI Grid -> Expands cleanly on Landscape / TV / Wide Screen */
+  .kpi-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  [data-display-mode="landscape"] .kpi-grid-compact,
+  [data-display-mode="external"] .kpi-grid-compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (min-width: 960px) {
+    .kpi-grid-compact {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  .kpi-card-sm {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+
+  .kpi-label-sm {
+    font-size: 11px;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kpi-val-sm {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-val-sm.primary { color: var(--primary); }
+  .kpi-val-sm.success { color: var(--success); }
+  .kpi-val-sm.danger { color: var(--danger); }
+
+  .kpi-sub-sm {
+    font-size: 10.5px;
+    color: var(--text-2);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Filter & Search Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+  }
+
+  .month-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .month-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+  }
+
+  .month-step-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2);
+  }
+
+  .month-step-btn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  .month-select {
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 6px;
+    outline: none;
+  }
+
+  .pill-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .pill-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .search-input-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 0 12px 0 36px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    pointer-events: none;
+    display: flex;
+  }
+
+  .filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Vehicle List Cards -> Multi-column on Landscape / External TV Display */
+  .vehicle-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  [data-display-mode="landscape"] .vehicle-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  [data-display-mode="external"] .vehicle-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (min-width: 1100px) {
+    .vehicle-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  .vehicle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 11px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    transition: border-color 0.15s ease;
+    min-width: 0;
+  }
+
+  .vehicle-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .vehicle-thumb-box {
+    width: 82px;
+    height: 82px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+  }
+
+  [data-display-mode="external"] .vehicle-thumb-box {
+    width: 96px;
+    height: 96px;
+  }
+
+  .vehicle-thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-count-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .vehicle-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vehicle-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .vehicle-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-pill.selling {
+    background: var(--info-soft);
+    color: var(--info);
+  }
+
+  .status-pill.sold {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .vehicle-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+
+  .jv-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .vehicle-nums-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .v-num-label {
+    font-size: 10px;
+    color: var(--text-3);
+  }
+
+  .v-num-val {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+  }
+
+  .vehicle-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .mini-action-btn {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mini-action-btn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  /* Floating Action Button */
+  .fab-btn {
+    position: fixed;
+    right: max(16px, var(--content-px));
+    bottom: calc(var(--safe-bottom) + var(--nav-h) + 14px);
+    z-index: 35;
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-700));
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.36);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transform: translateZ(0);
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding-bottom: var(--safe-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    transform: translateZ(0);
+  }
+
+  .bottom-nav-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    height: var(--nav-h);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-3);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .nav-item.active {
+    color: var(--primary);
+  }
+
+  /* Section & Form Elements */
+  .section-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: opacity 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-sm {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    font-size: 12px;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-600);
+  }
+
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+  }
+
+  .btn-outline-primary {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(var(--accent-rgb), 0.28);
+  }
+
+  .form-group {
+    margin-bottom: 11px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    margin-bottom: 4px;
+  }
+
+  .form-control {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 0 11px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+  }
+
+  .form-control:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+
+  textarea.form-control {
+    height: auto;
+    min-height: 70px;
+    padding: 9px 11px;
+    resize: vertical;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .jv-panel {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(var(--accent-rgb), 0.24);
+  }
+
+  .calc-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+
+  .calc-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 12.5px;
+  }
+
+  .calc-line strong {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-line.total {
+    border-top: 1px solid var(--border);
+    margin-top: 5px;
+    padding-top: 7px;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  /* Account & Settings Status Card */
+  .sync-status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .status-badge-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .status-badge-inline.offline {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  .status-badge-inline.online {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .status-badge-inline.error {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* Photo Grid & Lightbox */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .photo-tile {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-tile-del {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tabs inside Vehicle Detail */
+  .detail-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+
+  .detail-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .detail-tab-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-2);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+
+  .detail-tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Modals & Sheets with VisualViewport & Fullscreen Keyboard Safety */
+  .modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--vvh);
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.58);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 18px;
+      height: 100dvh;
+    }
+    .modal-sheet {
+      border-radius: var(--radius-xl) !important;
+      max-height: 88vh !important;
+    }
+  }
+
+  [data-display-mode="landscape"] .modal-backdrop,
+  [data-display-mode="external"] .modal-backdrop {
+    align-items: center;
+    padding: 14px;
+  }
+
+  [data-display-mode="landscape"] .modal-sheet,
+  [data-display-mode="external"] .modal-sheet {
+    border-radius: var(--radius-xl);
+    max-height: calc(var(--vvh) - 28px);
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 640px;
+    height: 100%;
+    max-height: calc(var(--vvh) - 8px);
+    background: var(--surface);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transform: translateZ(0);
+    will-change: height, max-height;
+  }
+
+  [data-display-mode="external"] .modal-sheet {
+    max-width: 820px;
+  }
+
+  .modal-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+
+  .modal-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .modal-body {
+    padding: 12px 16px 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .modal-footer {
+    padding: 10px 16px calc(10px + var(--safe-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--safe-bottom) + var(--nav-h) + 16px);
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    width: calc(100% - 28px);
+    max-width: 440px;
+  }
+
+  .toast-item {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-3);
+  }
+
+  .list-row-item {
+    padding: 10px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .payment-item-card {
+    padding: 10px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .payment-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .lightbox-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--vvh);
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 14px);
+  }
+
+  .lightbox-backdrop.open {
+    display: flex;
+  }
+
+  .lightbox-img-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .lightbox-img-wrap img {
+    max-height: 75vh;
+    max-width: 100%;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  .report-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  table.data-table th,
+  table.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  table.data-table th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  .step-indicator {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .step-pill {
+    padding: 7px 6px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    background: var(--surface-2);
+    color: var(--text-3);
+    border: 1px solid var(--border);
+  }
+
+  .step-pill.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .step-pill.done {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  @media (min-width: 640px) {
+    .palette-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .palette-swatch-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 11px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-2);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .palette-swatch-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .palette-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+  }
+
+  .cat-manage-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .cat-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .cat-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+
+  .cat-tag-del {
+    color: var(--danger);
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand-box">
+        <div class="brand-logo" id="headerBrandLogo">SX</div>
+        <div class="brand-meta">
+          <div class="brand-title" id="headerSalonName">Salon Xe Cũ Pro</div>
+          <div class="brand-sub" id="headerSalonSub">Quản lý mua bán ô tô &amp; xe máy</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnToggleFullscreen" title="Phóng to toàn màn hình" aria-label="Phóng to toàn màn hình">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnQuickSync" title="Đồng bộ Google Drive" aria-label="Đồng bộ Google Drive">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnToggleTheme" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="account-chip" id="btnHeaderAccount" title="Tài khoản & Cài đặt">
+          <span id="headerAccountLabel">Tài khoản</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="main-content">
+      <!-- TAB 1: KHO XE -->
+      <section id="view-inventory" class="view-panel active">
+        <div class="kpi-grid-compact" id="inventoryKpiGrid"></div>
+
+        <div class="card">
+          <div class="month-bar">
+            <div class="month-stepper">
+              <button type="button" class="month-step-btn" id="btnPrevMonth" aria-label="Tháng trước">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <select id="monthFilterSelect" class="month-select" aria-label="Chọn tháng"></select>
+              <button type="button" class="month-step-btn" id="btnNextMonth" aria-label="Tháng sau">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <button type="button" class="pill-btn" id="btnAllMonths">Tất cả tháng</button>
+          </div>
+
+          <div class="search-input-wrap">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="search" id="searchVehicleInput" class="search-input" placeholder="Tìm tên xe, biển số, số khung/máy, chủ xe..." />
+          </div>
+
+          <div class="filter-chips" id="statusFilterChips">
+            <button type="button" class="pill-btn active" data-filter="all">Tất cả</button>
+            <button type="button" class="pill-btn" data-filter="selling">Đang bán</button>
+            <button type="button" class="pill-btn" data-filter="sold">Đã bán</button>
+            <button type="button" class="pill-btn" data-filter="jv">Xe chung vốn</button>
+          </div>
+        </div>
+
+        <div class="vehicle-list" id="vehicleListContainer"></div>
+      </section>
+
+      <!-- TAB 2: VẬN HÀNH -->
+      <section id="view-operations" class="view-panel">
+        <div class="section-title-row">
+          <div class="section-title">Chi phí vận hành salon</div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddOpExp">+ Thêm chi phí</button>
+        </div>
+        <div class="kpi-grid-compact" id="opExpKpiGrid"></div>
+        <div class="card">
+          <div class="form-row-2" style="margin-bottom:0;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Lọc theo tháng</label>
+              <select id="opMonthFilter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Hạng mục</label>
+              <select id="opCategoryFilter" class="form-control"></select>
+            </div>
+          </div>
+        </div>
+        <div id="opExpenseList"></div>
+      </section>
+
+      <!-- TAB 3: BÁO CÁO -->
+      <section id="view-reports" class="view-panel">
+        <div class="section-title-row">
+          <div class="section-title">Báo cáo tài chính &amp; quyết toán</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Xuất CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">Sao lưu JSON</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-row-2" style="margin-bottom:0;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Kỳ báo cáo</label>
+              <select id="reportPeriodType" class="form-control">
+                <option value="month">Theo tháng</option>
+                <option value="quarter">Theo quý</option>
+                <option value="year">Theo năm</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Chọn thời gian</label>
+              <select id="reportPeriodValue" class="form-control"></select>
+            </div>
+          </div>
+        </div>
+        <div id="reportSummaryContent"></div>
+      </section>
+
+      <!-- TAB 4: TÀI KHOẢN & CÀI ĐẶT -->
+      <section id="view-account" class="view-panel">
+        <div class="card">
+          <div class="section-title" style="margin-bottom:6px;">Tài khoản &amp; Đồng bộ đám mây (Supabase)</div>
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:10px;">
+            Đăng ký hoặc đăng nhập bằng <strong>Email &amp; Mật khẩu</strong> để tự động lưu và tách biệt dữ liệu riêng cho từng tài khoản trên đám mây.
+          </div>
+          <div id="supabaseAccountProfileBox" style="margin-bottom:12px;"></div>
+
+          <div id="supabaseAuthFormBox">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Email tài khoản *</label>
+                <input type="email" id="inputAuthEmail" class="form-control" placeholder="email@example.com" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mật khẩu (tối thiểu 6 ký tự) *</label>
+                <input type="password" id="inputAuthPassword" class="form-control" placeholder="••••••" autocomplete="current-password" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSupabaseSignIn">Đăng nhập</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="btnSupabaseSignUp">Đăng ký tài khoản mới</button>
+            </div>
+          </div>
+
+          <details style="margin-bottom:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:9px 11px;">
+            <summary style="font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text);">Cấu hình máy chủ Supabase (Project URL &amp; Anon Key)</summary>
+            <div style="margin-top:10px;">
+              <div style="margin-bottom:8px;">
+                <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Mở trang quản trị Supabase</a>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Supabase Project URL</label>
+                <input type="url" id="inputSupabaseUrl" class="form-control" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+              </div>
+              <div class="form-group" style="margin-bottom:6px;">
+                <label class="form-label">Supabase Anon Public Key</label>
+                <input type="text" id="inputSupabaseAnonKey" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnSaveSupabaseConfig">Lưu cấu hình máy chủ</button>
+            </div>
+          </details>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-outline-primary btn-sm" id="btnTestConnection">Kiểm tra kết nối</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" id="btnSyncNow">Đồng bộ ngay</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnSupabaseSignOut">Đăng xuất</button>
+          </div>
+          <div id="connectionTestResult" style="margin-top:10px;font-size:12px;color:var(--text-2);display:none;"></div>
+        </div>
+
+        <div class="sync-status-card" id="accountStatusCard"></div>
+
+        <div class="card" id="displayModeCard"></div>
+
+        <div class="card" id="themeColorPaletteCard"></div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom:10px;">Thông tin Salon</div>
+          <div class="form-group">
+            <label class="form-label">Tên salon</label>
+            <input type="text" id="inputSalonName" class="form-control" placeholder="Tên salon của bạn" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Số điện thoại / Hotline</label>
+              <input type="text" id="inputSalonPhone" class="form-control" placeholder="09xx xxx xxx" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Địa chỉ salon</label>
+              <input type="text" id="inputSalonAddress" class="form-control" placeholder="Địa chỉ cửa hàng" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Logo salon (tùy chọn)</label>
+            <input type="file" id="inputSalonLogoFile" accept="image/*" class="form-control" style="padding-top:7px;" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveSalonInfo">Lưu thông tin salon</button>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom:10px;">Dữ liệu &amp; Sao lưu</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Nhập JSON khôi phục
+              <input type="file" id="inputImportJsonFile" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="btnResetLocalData">Xóa dữ liệu máy hiện tại</button>
+          </div>
+        </div>
+
+        <div class="card" id="appInfoCard" style="margin-bottom:0;">
+          <div class="section-title" style="margin-bottom:8px;">Thông tin phần mềm</div>
+          <div class="calc-line"><span>Tên app:</span><strong>Salon Xe Cũ Pro</strong></div>
+          <div class="calc-line"><span>Tác giả:</span><strong>Hiếu Will</strong></div>
+          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.7</strong></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button type="button" class="fab-btn" id="btnOpenAddVehicle">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    <span>Nhập xe</span>
+  </button>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-tab="inventory">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Kho xe</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="operations">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        <span>Vận hành</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="reports">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Báo cáo</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Tài khoản</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: NHẬP / CHỈNH SỬA XE -->
+  <div class="modal-backdrop" id="vehicleFormModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="vehicleFormModalTitle">Nhập xe mới</div>
+        <button type="button" class="icon-btn" id="btnCloseVehicleForm" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-indicator">
+          <div class="step-pill active" id="stepPill1">1. Thông tin xe</div>
+          <div class="step-pill" id="stepPill2">2. Mua vào &amp; Chung vốn</div>
+          <div class="step-pill" id="stepPill3">3. Ảnh &amp; Chủ cũ</div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="formStep1">
+          <div class="form-group">
+            <label class="form-label">Tên xe / Dòng xe *</label>
+            <input type="text" id="vfName" class="form-control" placeholder="VD: Toyota Vios 1.5G" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Phiên bản / Chi tiết</label>
+              <input type="text" id="vfVariant" class="form-control" placeholder="VD: CVT 2021" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Năm sản xuất</label>
+              <input type="number" id="vfYear" class="form-control" placeholder="2021" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Biển số xe</label>
+              <input type="text" id="vfPlate" class="form-control" placeholder="VD: 20A-123.45" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Màu sắc</label>
+              <input type="text" id="vfColor" class="form-control" placeholder="VD: Trắng ngọc trai" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Số khung (VIN)</label>
+              <input type="text" id="vfVin" class="form-control" placeholder="Số khung" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số máy</label>
+              <input type="text" id="vfEngineNo" class="form-control" placeholder="Số máy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="formStep2" style="display:none;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Ngày nhập xe (DD/MM/YYYY) *</label>
+              <input type="text" id="vfImportDate" class="form-control" placeholder="30/11/2026" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Giá mua vào tổng (VNĐ) *</label>
+              <input type="text" id="vfBuyPrice" class="form-control money-input" placeholder="0" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-row" for="vfIsJv">
+              <input type="checkbox" id="vfIsJv" />
+              <div>
+                <div style="font-weight:700;font-size:13px;">Đây là xe chung vốn</div>
+                <div style="font-size:11.5px;color:var(--text-3);">Tích chọn để nhập thông tin salon chung, số tiền gốc góp và chia lãi</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="vfJvSection" class="jv-panel" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">Tên salon / đối tác chung vốn</label>
+              <input type="text" id="vfJvPartnerName" class="form-control" placeholder="VD: Salon Bình Minh" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Tiền gốc góp của mình (VNĐ)</label>
+                <input type="text" id="vfJvMyCapital" class="form-control money-input" placeholder="0" inputmode="numeric" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tiền gốc góp của đối tác (VNĐ)</label>
+                <input type="text" id="vfJvPartnerCapital" class="form-control money-input" placeholder="0" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Cách chia lãi (sau trừ chi phí)</label>
+                <select id="vfJvProfitMode" class="form-control">
+                  <option value="capital">Theo tỷ lệ tiền gốc góp</option>
+                  <option value="custom">Điền tỷ lệ chia (%) của mình</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;" id="vfJvCustomPctGroup">
+                <label class="form-label">Tỷ lệ lãi của mình (%)</label>
+                <input type="number" id="vfJvMyProfitPct" class="form-control" min="0" max="100" step="0.1" placeholder="50" />
+              </div>
+            </div>
+            <div id="vfJvPreviewBox" class="calc-box"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label class="form-label">Ghi chú tình trạng xe</label>
+            <textarea id="vfNote" class="form-control" placeholder="Tình trạng máy móc, thân vỏ, giấy tờ..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="formStep3" style="display:none;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Tên chủ xe cũ / người bán</label>
+              <input type="text" id="vfSellerName" class="form-control" placeholder="Họ tên chủ cũ" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số điện thoại chủ cũ</label>
+              <input type="text" id="vfSellerPhone" class="form-control" placeholder="09xx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ảnh xe (chọn nhiều ảnh)</label>
+            <input type="file" id="vfPhotosInput" accept="image/*" multiple class="form-control" style="padding-top:7px;" />
+            <div class="photo-grid" id="vfPhotosPreview"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ảnh CCCD / Giấy tờ chủ xe cũ</label>
+            <input type="file" id="vfSellerIdInput" accept="image/*" multiple class="form-control" style="padding-top:7px;" />
+            <div class="photo-grid" id="vfSellerIdPreview"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnPrevStep" style="display:none;">Quay lại</button>
+        <button type="button" class="btn btn-primary" id="btnNextStep">Tiếp theo</button>
+        <button type="button" class="btn btn-success" id="btnSaveVehicleForm" style="display:none;">Lưu xe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHI TIẾT XE & CHỈNH SỬA / CHI PHÍ / CHỐT BÁN -->
+  <div class="modal-backdrop" id="vehicleDetailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="detailVehicleTitle">Chi tiết xe</div>
+          <div style="font-size:11.5px;color:var(--text-3);" id="detailVehicleSub"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-outline-primary btn-sm" id="btnEditVehicleFromDetail">Sửa xe</button>
+          <button type="button" class="icon-btn" id="btnCloseVehicleDetail" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="detail-tabs" id="detailTabs">
+          <button type="button" class="detail-tab-btn active" data-dtab="overview">Tổng quan &amp; Ảnh</button>
+          <button type="button" class="detail-tab-btn" data-dtab="expenses">Chi phí &amp; Chung vốn</button>
+          <button type="button" class="detail-tab-btn" data-dtab="sale">Chốt bán &amp; Khách</button>
+        </div>
+        <div id="detailTabContent"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger btn-sm" id="btnDeleteVehicle">Xóa xe</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseVehicleDetailFooter">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHI PHÍ VẬN HÀNH -->
+  <div class="modal-backdrop" id="opExpenseModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="opExpenseModalTitle">Thêm chi phí vận hành</div>
+        <button type="button" class="icon-btn" id="btnCloseOpExpModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Ngày chi (DD/MM/YYYY) *</label>
+            <input type="text" id="opExpDate" class="form-control" placeholder="30/11/2026" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hạng mục *</label>
+            <div style="display:flex;gap:6px;position:relative;">
+              <select id="opExpCategory" class="form-control" style="flex:1;"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnOpenExpMenu" title="Menu & Tạo danh mục" aria-label="Menu & Tạo danh mục" style="height:40px;padding:0 10px;white-space:nowrap;">⋮ Danh mục</button>
+              <div id="expCategoryMenuPopover" style="display:none;position:absolute;right:0;top:44px;z-index:25;width:min(320px,100%);background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow-lg);padding:10px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;">Menu tạo &amp; quản lý danh mục</div>
+                <div style="display:flex;gap:6px;">
+                  <input type="text" id="inputMenuNewCategory" class="form-control" style="height:36px;font-size:13px;" placeholder="Tên danh mục mới..." />
+                  <button type="button" class="btn btn-primary btn-sm" id="btnMenuSaveCategory" style="height:36px;white-space:nowrap;">Tạo</button>
+                </div>
+                <div class="cat-tag-list" id="menuCategoryTagList" style="margin-top:8px;max-height:130px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số tiền (VNĐ) *</label>
+          <input type="text" id="opExpAmount" class="form-control money-input" placeholder="0" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nội dung chi tiết</label>
+          <input type="text" id="opExpNote" class="form-control" placeholder="VD: Tiền thuê bãi tháng 11..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelOpExp">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnSaveOpExp">Lưu chi phí</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-backdrop" id="photoLightbox">
+    <div style="display:flex;align-items:center;justify-content:space-between;color:#fff;">
+      <span id="lightboxCaption" style="font-size:13px;font-weight:600;"></span>
+      <button type="button" class="icon-btn" id="btnCloseLightbox" style="background:rgba(255,255,255,0.16);color:#fff;border:none;">✕</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImage" src="" alt="Xem ảnh" />
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnDownloadLightboxImg">Tải ảnh về</button>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const DB_NAME = "SalonXeCuProDB";
+  const DB_VERSION = 1;
+  const STORE_NAME = "app_state_store";
+  const LOCAL_BACKUP_KEY = "salon_xe_cu_pro_state_v1";
+  const ACCOUNT_VAULT_PREFIX = "salon_xe_cu_acc_";
+  const APP_FILE_SOURCE_NAME = "Salon Xe Cũ Pro v2_3_3_7.html";
+  const DEFAULT_SUPABASE_URL = ""; // Điền Supabase Project URL mặc định tại đây nếu muốn cố định sẵn
+  const DEFAULT_SUPABASE_ANON_KEY = ""; // Điền Supabase Anon Public Key mặc định tại đây nếu muốn cố định sẵn
+  const SUPABASE_TABLE = "user_backups";
+
+  const DEFAULT_OP_CATEGORIES = [
+    "Mặt bằng",
+    "Nhân sự",
+    "Điện nước & mạng",
+    "Marketing & quảng cáo",
+    "Giấy tờ & pháp lý",
+    "Khác"
+  ];
+
+  const UI_COLOR_PALETTES = [
+    { id: "violet", name: "Tím Violet", lightHex: "#6d28d9", darkHex: "#8b5cf6", rgb: "109, 40, 217", darkRgb: "139, 92, 246", sec: "#4f46e5" },
+    { id: "ocean", name: "Xanh Biển", lightHex: "#0284c7", darkHex: "#38bdf8", rgb: "2, 132, 199", darkRgb: "56, 189, 248", sec: "#2563eb" },
+    { id: "emerald", name: "Xanh Ngọc", lightHex: "#059669", darkHex: "#34d399", rgb: "5, 150, 105", darkRgb: "52, 211, 153", sec: "#0d9488" },
+    { id: "amber", name: "Cam Hổ Phách", lightHex: "#d97706", darkHex: "#fbbf24", rgb: "217, 119, 6", darkRgb: "251, 191, 36", sec: "#ea580c" },
+    { id: "rose", name: "Đỏ Ruby", lightHex: "#e11d48", darkHex: "#fb7185", rgb: "225, 29, 72", darkRgb: "251, 113, 133", sec: "#db2777" },
+    { id: "indigo", name: "Xanh Chàm", lightHex: "#4338ca", darkHex: "#818cf8", rgb: "67, 56, 202", darkRgb: "129, 140, 248", sec: "#6d28d9" }
+  ];
+
+  function todayDDMMYYYY() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function parseDateToObj(str) {
+    if (!str || typeof str !== "string") return null;
+    const parts = str.trim().split("/");
+    if (parts.length !== 3) return null;
+    const dd = parseInt(parts[0], 10);
+    const mm = parseInt(parts[1], 10);
+    const yyyy = parseInt(parts[2], 10);
+    if (!dd || !mm || !yyyy || mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+    const dt = new Date(yyyy, mm - 1, dd);
+    if (dt.getFullYear() !== yyyy || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return null;
+    return dt;
+  }
+
+  function dateToMonthKey(str) {
+    const dt = parseDateToObj(str);
+    if (!dt) {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function monthKeyLabel(mk) {
+    if (!mk || !mk.includes("-")) return mk || "";
+    const [y, m] = mk.split("-");
+    return `tháng ${parseInt(m, 10)} năm ${y}`;
+  }
+
+  function formatMoney(num) {
+    const n = Number(num || 0);
+    if (!Number.isFinite(n)) return "0 đ";
+    return Math.round(n).toLocaleString("vi-VN") + " đ";
+  }
+
+  function parseMoney(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    if (!val) return 0;
+    const digits = String(val).replace(/[^\d-]/g, "");
+    const n = parseInt(digits, 10);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function formatMoneyInputStr(num) {
+    const n = parseMoney(num);
+    return n ? Math.round(n).toLocaleString("vi-VN") : "";
+  }
+
+  function uid(prefix = "id") {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function createDefaultState() {
+    const now = new Date();
+    const curMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    return {
+      updatedAt: new Date().toISOString(),
+      theme: "light",
+      accentColor: "violet",
+      opCategories: [...DEFAULT_OP_CATEGORIES],
+      displayPref: {
+        autoFullscreenOnOpen: true,
+        autoExternalAlign: true,
+        layoutOverride: "auto"
+      },
+      salon: {
+        name: "Salon Xe Cũ Pro",
+        phone: "",
+        address: "",
+        logo: ""
+      },
+      cloudAuth: {
+        supabaseUrl: DEFAULT_SUPABASE_URL,
+        supabaseAnonKey: DEFAULT_SUPABASE_ANON_KEY,
+        user: null,
+        accessToken: "",
+        refreshToken: "",
+        tokenExpiresAt: 0,
+        lastSyncAt: "",
+        syncStatus: "offline",
+        lastError: ""
+      },
+      vehicles: [],
+      opExpenses: [],
+      ui: {
+        activeTab: "inventory",
+        selectedMonth: curMonth,
+        allMonths: false,
+        searchQuery: "",
+        statusFilter: "all",
+        opMonth: curMonth,
+        opCategory: "all",
+        reportType: "month",
+        reportValue: curMonth
+      }
+    };
+  }
+
+  let appState = createDefaultState();
+  let editingVehicleId = null;
+  let formStep = 1;
+  let draftVehiclePhotos = [];
+  let draftSellerIdPhotos = [];
+  let activeDetailVehicleId = null;
+  let activeDetailTab = "overview";
+  let editingOpExpId = null;
+  function detectAppVersionFromFilename() {
+    const candidates = [APP_FILE_SOURCE_NAME];
+    try {
+      const pathPart = decodeURIComponent(window.location.pathname || "").split("/").pop() || "";
+      if (pathPart) candidates.unshift(pathPart);
+    } catch (_) {}
+    if (document.title) candidates.push(document.title);
+    for (const src of candidates) {
+      const m = String(src).match(/v(\d+(?:[._]\d+)+)/i);
+      if (m && m[1]) {
+        return "v" + m[1].replace(/_/g, ".");
+      }
+    }
+    return "v2.3.3.7";
+  }
+  let currentDetectedDisplayMode = "portrait";
+  let fullscreenRetryArmed = true;
+
+  function showToast(msg) {
+    const wrap = document.getElementById("toastWrap");
+    if (!wrap) return;
+    const el = document.createElement("div");
+    el.className = "toast-item";
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transition = "opacity 0.22s ease";
+      setTimeout(() => el.remove(), 240);
+    }, 2500);
+  }
+
+  /* Smooth VisualViewport sync to prevent keyboard overlap & frame jitter */
+  function syncVisualViewportVars() {
+    const vv = window.visualViewport;
+    const fullH = window.innerHeight || document.documentElement.clientHeight || 844;
+    if (vv) {
+      const visibleH = Math.max(240, Math.round(vv.height));
+      const kbOffset = Math.max(0, Math.round(fullH - (vv.height + vv.offsetTop)));
+      document.documentElement.style.setProperty("--vvh", `${visibleH}px`);
+      document.documentElement.style.setProperty("--kb-offset", `${kbOffset}px`);
+
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT")) {
+        const modalBody = activeEl.closest(".modal-body");
+        if (modalBody) {
+          requestAnimationFrame(() => {
+            try {
+              activeEl.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+            } catch (_) {}
+          });
+        }
+      }
+    } else {
+      document.documentElement.style.setProperty("--vvh", `${fullH}px`);
+      document.documentElement.style.setProperty("--kb-offset", "0px");
+    }
+  }
+
+  /* Dynamic Fullscreen & Landscape / External TV / Monitor Auto-Alignment */
+  function detectDisplayMode() {
+    const pref = appState.displayPref || {};
+    if (pref.layoutOverride && pref.layoutOverride !== "auto") {
+      return pref.layoutOverride;
+    }
+    const w = window.innerWidth || document.documentElement.clientWidth || 390;
+    const h = window.innerHeight || document.documentElement.clientHeight || 844;
+    const isLandscape = w > h;
+    const isExternalOrTv = Boolean(window.screen && window.screen.isExtended) || w >= 1200 || (isLandscape && w >= 960);
+
+    if (pref.autoExternalAlign !== false && isExternalOrTv) {
+      return "external";
+    }
+    if (isLandscape) {
+      return "landscape";
+    }
+    return "portrait";
+  }
+
+  function isCurrentlyFullscreen() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+  }
+
+  function updateFullscreenButtonUi() {
+    const btn = document.getElementById("btnToggleFullscreen");
+    if (!btn) return;
+    const isFs = isCurrentlyFullscreen();
+    btn.classList.toggle("active-mode", isFs);
+    btn.title = isFs ? "Thoát toàn màn hình" : "Phóng to toàn màn hình";
+  }
+
+  async function requestDynamicFullscreen(silentFail = false) {
+    if (appState.displayPref && appState.displayPref.autoFullscreenOnOpen === false && silentFail) {
+      return false;
+    }
+    if (isCurrentlyFullscreen()) {
+      updateFullscreenButtonUi();
+      return true;
+    }
+    const root = document.documentElement;
+    try {
+      if (root.requestFullscreen) {
+        await root.requestFullscreen({ navigationUI: "hide" });
+        fullscreenRetryArmed = false;
+        updateFullscreenButtonUi();
+        syncVisualViewportVars();
+        return true;
+      }
+      if (root.webkitRequestFullscreen) {
+        root.webkitRequestFullscreen();
+        fullscreenRetryArmed = false;
+        updateFullscreenButtonUi();
+        syncVisualViewportVars();
+        return true;
+      }
+    } catch (_) {
+      if (!silentFail) {
+        showToast("Hãy chạm vào màn hình hoặc nút toàn màn hình để kích hoạt");
+      }
+    }
+    updateFullscreenButtonUi();
+    return false;
+  }
+
+  async function ensureAutoFullscreenOnInteraction() {
+    if (!appState.displayPref || appState.displayPref.autoFullscreenOnOpen === false) return;
+    if (!isCurrentlyFullscreen() && fullscreenRetryArmed) {
+      await requestDynamicFullscreen(true);
+    }
+  }
+
+  async function toggleFullscreenMode() {
+    if (isCurrentlyFullscreen()) {
+      fullscreenRetryArmed = false;
+      try {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch (_) {}
+      updateFullscreenButtonUi();
+      syncVisualViewportVars();
+      return;
+    }
+    fullscreenRetryArmed = true;
+    await requestDynamicFullscreen(false);
+  }
+
+  function applyDynamicDisplayLayout() {
+    currentDetectedDisplayMode = detectDisplayMode();
+    document.documentElement.setAttribute("data-display-mode", currentDetectedDisplayMode);
+    updateFullscreenButtonUi();
+    syncVisualViewportVars();
+  }
+
+  function openIDB() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        resolve(null);
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveToIDB(stateObj) {
+    try {
+      const db = await openIDB();
+      if (!db) return;
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).put({ id: "main_state", data: stateObj });
+    } catch (_) {}
+  }
+
+  async function loadFromIDB() {
+    try {
+      const db = await openIDB();
+      if (!db) return null;
+      return await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get("main_state");
+        req.onsuccess = () => resolve(req.result ? req.result.data : null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function mergeState(raw) {
+    const base = createDefaultState();
+    if (!raw || typeof raw !== "object") return base;
+    const mergedCats = Array.isArray(raw.opCategories) && raw.opCategories.length
+      ? Array.from(new Set(raw.opCategories.map((c) => String(c || "").trim()).filter(Boolean)))
+      : [...DEFAULT_OP_CATEGORIES];
+    if (!mergedCats.length) mergedCats.push(...DEFAULT_OP_CATEGORIES);
+
+    return {
+      ...base,
+      ...raw,
+      updatedAt: raw.updatedAt || base.updatedAt,
+      theme: raw.theme === "dark" ? "dark" : "light",
+      accentColor: raw.accentColor || base.accentColor,
+      opCategories: mergedCats,
+      displayPref: { ...base.displayPref, ...(raw.displayPref || {}) },
+      salon: { ...base.salon, ...(raw.salon || {}) },
+      cloudAuth: { ...base.cloudAuth, ...(raw.cloudAuth || {}) },
+      vehicles: Array.isArray(raw.vehicles) ? raw.vehicles : [],
+      opExpenses: Array.isArray(raw.opExpenses) ? raw.opExpenses : [],
+      ui: { ...base.ui, ...(raw.ui || {}) }
+    };
+  }
+
+  function getAccountKey(userObj) {
+    const raw = (userObj && (userObj.email || userObj.id || userObj.sub || userObj.name)) || "guest_local";
+    return String(raw).trim().toLowerCase().replace(/[^a-z0-9._@-]+/g, "_");
+  }
+
+  function buildAccountDataSnapshot(stateObj) {
+    return {
+      updatedAt: stateObj.updatedAt || new Date().toISOString(),
+      salon: stateObj.salon,
+      opCategories: stateObj.opCategories,
+      vehicles: stateObj.vehicles,
+      opExpenses: stateObj.opExpenses
+    };
+  }
+
+  function saveAccountDataToLocal(accountKey, snapshotObj) {
+    if (!accountKey) return;
+    try {
+      localStorage.setItem(`${ACCOUNT_VAULT_PREFIX}${accountKey}`, JSON.stringify(snapshotObj));
+    } catch (_) {}
+    try {
+      openIDB().then((db) => {
+        if (!db) return;
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put({ id: `acc_${accountKey}`, data: snapshotObj });
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  async function loadAccountDataFromLocal(accountKey) {
+    if (!accountKey) return null;
+    let raw = null;
+    try {
+      const ls = localStorage.getItem(`${ACCOUNT_VAULT_PREFIX}${accountKey}`);
+      if (ls) raw = JSON.parse(ls);
+    } catch (_) {}
+    try {
+      const db = await openIDB();
+      if (db) {
+        const idbData = await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get(`acc_${accountKey}`);
+          req.onsuccess = () => resolve(req.result ? req.result.data : null);
+          req.onerror = () => resolve(null);
+        });
+        if (idbData && (!raw || (Date.parse(idbData.updatedAt || 0) || 0) >= (Date.parse(raw.updatedAt || 0) || 0))) {
+          raw = idbData;
+        }
+      }
+    } catch (_) {}
+    return raw;
+  }
+
+  function applyAccountSnapshotToState(snapshotObj, accountKey) {
+    const base = createDefaultState();
+    const src = snapshotObj && typeof snapshotObj === "object" ? snapshotObj : {};
+    const mergedCats = Array.isArray(src.opCategories) && src.opCategories.length
+      ? Array.from(new Set(src.opCategories.map((c) => String(c || "").trim()).filter(Boolean)))
+      : [...DEFAULT_OP_CATEGORIES];
+
+    appState.updatedAt = src.updatedAt || new Date().toISOString();
+    appState.salon = { ...base.salon, ...(src.salon || {}) };
+    appState.opCategories = mergedCats.length ? mergedCats : [...DEFAULT_OP_CATEGORIES];
+    appState.vehicles = Array.isArray(src.vehicles) ? src.vehicles : [];
+    appState.opExpenses = Array.isArray(src.opExpenses) ? src.opExpenses : [];
+    if (appState.cloudAuth) {
+      appState.cloudAuth.activeAccountKey = accountKey || getAccountKey(appState.cloudAuth.user);
+    }
+  }
+
+  function persistLocal(touchUpdatedAt = true) {
+    if (touchUpdatedAt) {
+      appState.updatedAt = new Date().toISOString();
+    }
+    const activeKey = getAccountKey(appState.cloudAuth && appState.cloudAuth.user);
+    if (appState.cloudAuth) {
+      appState.cloudAuth.activeAccountKey = activeKey;
+    }
+    saveAccountDataToLocal(activeKey, buildAccountDataSnapshot(appState));
+    try {
+      localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
+    } catch (_) {}
+    saveToIDB(appState);
+  }
+
+  function applyTheme() {
+    const isDark = appState.theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    const pal = UI_COLOR_PALETTES.find((p) => p.id === (appState.accentColor || "violet")) || UI_COLOR_PALETTES[0];
+    const rootStyle = document.documentElement.style;
+    const primaryHex = isDark ? pal.darkHex : pal.lightHex;
+    const primaryRgb = isDark ? pal.darkRgb : pal.rgb;
+    rootStyle.setProperty("--primary", primaryHex);
+    rootStyle.setProperty("--primary-600", primaryHex);
+    rootStyle.setProperty("--primary-700", primaryHex);
+    rootStyle.setProperty("--primary-soft", `rgba(${primaryRgb}, ${isDark ? "0.18" : "0.11"})`);
+    rootStyle.setProperty("--primary-soft-2", `rgba(${primaryRgb}, ${isDark ? "0.26" : "0.18"})`);
+    rootStyle.setProperty("--accent-secondary", pal.sec);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", primaryHex);
+  }
+
+  /* Co-ownership, Payments & Profit Calculations */
+  function getVehicleExpensesTotal(v) {
+    if (!v || !Array.isArray(v.expenses)) return 0;
+    return v.expenses.reduce((sum, e) => sum + parseMoney(e.amount), 0);
+  }
+
+  function getVehiclePaymentsTotal(v) {
+    if (!v || !Array.isArray(v.payments)) return 0;
+    return v.payments.reduce((sum, p) => sum + parseMoney(p.amount), 0);
+  }
+
+  function getVehiclePartyExpenses(v) {
+    let myExp = 0;
+    let partnerExp = 0;
+    const list = Array.isArray(v.expenses) ? v.expenses : [];
+    const jv = v.jv || {};
+    const totalCap = Math.max(0, parseMoney(jv.myCapital) + parseMoney(jv.partnerCapital));
+    const fallbackRatio = totalCap > 0 ? parseMoney(jv.myCapital) / totalCap : 1;
+
+    list.forEach((exp) => {
+      const amt = parseMoney(exp.amount);
+      if (!v.isJv) {
+        myExp += amt;
+      } else if (exp.paidBy === "partner") {
+        partnerExp += amt;
+      } else if (exp.paidBy === "split") {
+        const share = amt * fallbackRatio;
+        myExp += share;
+        partnerExp += (amt - share);
+      } else {
+        myExp += amt;
+      }
+    });
+    return { myExp, partnerExp };
+  }
+
+  function computeVehicleSettlement(v) {
+    const buyPrice = parseMoney(v.buyPrice);
+    const totalExp = getVehicleExpensesTotal(v);
+    const isSold = v.status === "sold";
+    const sellPrice = isSold ? parseMoney(v.sellPrice) : 0;
+
+    if (!v.isJv) {
+      const myCapital = buyPrice;
+      const netProfit = isSold ? (sellPrice - myCapital - totalExp) : 0;
+      const myTotalReturn = isSold ? (myCapital + totalExp + netProfit) : 0;
+      return {
+        isJv: false,
+        myCapital,
+        partnerCapital: 0,
+        totalCapital: myCapital,
+        myCapitalPct: 100,
+        partnerCapitalPct: 0,
+        totalExp,
+        myExp: totalExp,
+        partnerExp: 0,
+        sellPrice,
+        netProfit,
+        myProfit: netProfit,
+        partnerProfit: 0,
+        myTotalReturn,
+        partnerTotalReturn: 0
+      };
+    }
+
+    const jv = v.jv || {};
+    const myCapital = parseMoney(jv.myCapital);
+    const partnerCapital = parseMoney(jv.partnerCapital);
+    const totalCapital = myCapital + partnerCapital;
+    const myCapitalPct = totalCapital > 0 ? (myCapital / totalCapital) * 100 : 0;
+    const partnerCapitalPct = totalCapital > 0 ? (partnerCapital / totalCapital) * 100 : 0;
+
+    const { myExp, partnerExp } = getVehiclePartyExpenses(v);
+    const netProfit = isSold ? (sellPrice - totalCapital - totalExp) : 0;
+
+    let myProfitPct = myCapitalPct;
+    if (jv.profitMode === "custom") {
+      const customVal = Number(jv.myProfitPct);
+      myProfitPct = Number.isFinite(customVal) ? Math.max(0, Math.min(100, customVal)) : myCapitalPct;
+    }
+
+    const myProfit = isSold ? (netProfit * (myProfitPct / 100)) : 0;
+    const partnerProfit = isSold ? (netProfit - myProfit) : 0;
+
+    const myTotalReturn = isSold ? (myCapital + myExp + myProfit) : 0;
+    const partnerTotalReturn = isSold ? (partnerCapital + partnerExp + partnerProfit) : 0;
+
+    return {
+      isJv: true,
+      myCapital,
+      partnerCapital,
+      totalCapital,
+      myCapitalPct,
+      partnerCapitalPct,
+      totalExp,
+      myExp,
+      partnerExp,
+      sellPrice,
+      netProfit,
+      myProfitPct,
+      myProfit,
+      partnerProfit,
+      myTotalReturn,
+      partnerTotalReturn
+    };
+  }
+
+  /* Image Compression */
+  function compressImageFile(file, maxDim = 1100, quality = 0.76) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(String(reader.result || ""));
+        img.src = String(reader.result || "");
+      };
+      reader.onerror = () => resolve("");
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* Supabase Authentication & Cloud Backup Sync */
+  function getSupabaseConfig() {
+    const auth = appState.cloudAuth || {};
+    const urlInput = document.getElementById("inputSupabaseUrl");
+    const keyInput = document.getElementById("inputSupabaseAnonKey");
+    const supabaseUrl = ((urlInput && urlInput.value.trim()) || auth.supabaseUrl || DEFAULT_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+    const supabaseAnonKey = ((keyInput && keyInput.value.trim()) || auth.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY || "").trim();
+    return { supabaseUrl, supabaseAnonKey };
+  }
+
+  function saveSupabaseConfigFromInputs(showMsg = true) {
+    const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
+    appState.cloudAuth.supabaseUrl = supabaseUrl;
+    appState.cloudAuth.supabaseAnonKey = supabaseAnonKey;
+    persistLocal(false);
+    if (showMsg) showToast("Đã lưu cấu hình máy chủ Supabase");
+    return { supabaseUrl, supabaseAnonKey };
+  }
+
+  async function refreshSupabaseSessionIfNeeded() {
+    const auth = appState.cloudAuth;
+    const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
+    if (!supabaseUrl || !supabaseAnonKey) return false;
+    if (auth.accessToken && Date.now() < Number(auth.tokenExpiresAt || 0)) {
+      return true;
+    }
+    if (!auth.refreshToken) return false;
+    try {
+      const res = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST",
+        headers: {
+          "apikey": supabaseAnonKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ refresh_token: auth.refreshToken })
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (!data.access_token) return false;
+      auth.accessToken = data.access_token;
+      auth.refreshToken = data.refresh_token || auth.refreshToken;
+      auth.tokenExpiresAt = Date.now() + (Number(data.expires_in || 3600) - 60) * 1000;
+      persistLocal(false);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function syncWithSupabase(showFeedback = true) {
+    const auth = appState.cloudAuth;
+    const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      if (showFeedback) showToast("Vui lòng nhập Supabase Project URL và Anon Key");
+      renderAll();
+      return;
+    }
+
+    const validSession = await refreshSupabaseSessionIfNeeded();
+    if (!validSession || !auth.user || !auth.user.id) {
+      if (showFeedback) showToast("Vui lòng đăng nhập tài khoản để đồng bộ đám mây");
+      renderAll();
+      return;
+    }
+
+    const syncBtn = document.getElementById("btnQuickSync");
+    if (syncBtn) syncBtn.classList.add("spinning");
+
+    try {
+      const accountKey = getAccountKey(auth.user);
+      const headers = {
+        "apikey": supabaseAnonKey,
+        "Authorization": `Bearer ${auth.accessToken}`,
+        "Content-Type": "application/json"
+      };
+
+      const getRes = await fetch(
+        `${supabaseUrl}/rest/v1/${SUPABASE_TABLE}?user_id=eq.${encodeURIComponent(auth.user.id)}&select=user_id,email,app_data,updated_at`,
+        { method: "GET", headers }
+      );
+
+      if (!getRes.ok) {
+        const errTxt = await getRes.text();
+        throw new Error(errTxt || "Không truy cập được bảng user_backups trên Supabase");
+      }
+
+      const rows = await getRes.json();
+      const remoteRow = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+      const remoteData = remoteRow && remoteRow.app_data && typeof remoteRow.app_data === "object" ? remoteRow.app_data : null;
+
+      const localTime = Date.parse(appState.updatedAt || 0) || 0;
+      const remoteTime = remoteData && remoteData.updatedAt
+        ? (Date.parse(remoteData.updatedAt) || 0)
+        : (remoteRow && remoteRow.updated_at ? (Date.parse(remoteRow.updated_at) || 0) : 0);
+
+      if (remoteData && remoteTime > localTime && (Array.isArray(remoteData.vehicles) || Array.isArray(remoteData.opExpenses))) {
+        applyAccountSnapshotToState(remoteData, accountKey);
+        appState.cloudAuth.lastSyncAt = new Date().toISOString();
+        appState.cloudAuth.syncStatus = "online";
+        appState.cloudAuth.lastError = "";
+        applyTheme();
+        applyDynamicDisplayLayout();
+        persistLocal(false);
+        if (showFeedback) showToast(`Đã tải dữ liệu của ${auth.user.email || "tài khoản"} từ Supabase`);
+      } else {
+        const snapshot = buildAccountDataSnapshot(appState);
+        const upsertRes = await fetch(`${supabaseUrl}/rest/v1/${SUPABASE_TABLE}?on_conflict=user_id`, {
+          method: "POST",
+          headers: {
+            ...headers,
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            user_id: auth.user.id,
+            email: auth.user.email || "",
+            app_data: snapshot,
+            updated_at: new Date().toISOString()
+          })
+        });
+
+        if (!upsertRes.ok) {
+          const upErr = await upsertRes.text();
+          throw new Error(upErr || "Lỗi đẩy dữ liệu lên Supabase");
+        }
+
+        appState.cloudAuth.activeAccountKey = accountKey;
+        appState.cloudAuth.lastSyncAt = new Date().toISOString();
+        appState.cloudAuth.syncStatus = "online";
+        appState.cloudAuth.lastError = "";
+        persistLocal(false);
+        if (showFeedback) showToast(`Đã sao lưu dữ liệu của ${auth.user.email || "tài khoản"} lên Supabase`);
+      }
+    } catch (err) {
+      appState.cloudAuth.syncStatus = "error";
+      appState.cloudAuth.lastError = err && err.message ? err.message : "Lỗi đồng bộ Supabase";
+      persistLocal(false);
+      if (showFeedback) showToast("Đồng bộ chưa thành công, kiểm tra chi tiết tại tab Tài khoản");
+    } finally {
+      if (syncBtn) syncBtn.classList.remove("spinning");
+      renderAll();
+    }
+  }
+
+  async function handleSupabaseAuth(mode = "signin") {
+    const { supabaseUrl, supabaseAnonKey } = saveSupabaseConfigFromInputs(false);
+    if (!supabaseUrl || !supabaseAnonKey) {
+      showToast("Vui lòng mở mục 'Cấu hình máy chủ Supabase' và nhập Project URL + Anon Key");
+      return;
+    }
+
+    const email = (document.getElementById("inputAuthEmail")?.value || "").trim();
+    const password = document.getElementById("inputAuthPassword")?.value || "";
+
+    if (!email || !email.includes("@")) {
+      showToast("Vui lòng nhập đúng địa chỉ Email");
+      document.getElementById("inputAuthEmail")?.focus();
+      return;
+    }
+    if (password.length < 6) {
+      showToast("Mật khẩu cần có ít nhất 6 ký tự");
+      document.getElementById("inputAuthPassword")?.focus();
+      return;
+    }
+
+    const endpoint = mode === "signup"
+      ? `${supabaseUrl}/auth/v1/signup`
+      : `${supabaseUrl}/auth/v1/token?grant_type=password`;
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "apikey": supabaseAnonKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data.error_description || data.msg || data.message || "Xác thực thất bại";
+        throw new Error(msg);
+      }
+
+      if (mode === "signup" && !data.access_token) {
+        showToast("Đã tạo tài khoản! Nếu chưa tắt Confirm email trên Supabase, hãy kiểm tra hộp thư xác nhận.");
+        return;
+      }
+
+      const userObj = data.user || {};
+      const nextUser = {
+        id: userObj.id || "",
+        email: userObj.email || email,
+        name: (userObj.email || email).split("@")[0]
+      };
+
+      const prevKey = getAccountKey(appState.cloudAuth.user);
+      const nextKey = getAccountKey(nextUser);
+      if (prevKey && prevKey !== nextKey) {
+        saveAccountDataToLocal(prevKey, buildAccountDataSnapshot(appState));
+      }
+
+      appState.cloudAuth.user = nextUser;
+      appState.cloudAuth.activeAccountKey = nextKey;
+      appState.cloudAuth.accessToken = data.access_token || "";
+      appState.cloudAuth.refreshToken = data.refresh_token || "";
+      appState.cloudAuth.tokenExpiresAt = Date.now() + (Number(data.expires_in || 3600) - 60) * 1000;
+
+      const savedAccountSnap = await loadAccountDataFromLocal(nextKey);
+      if (savedAccountSnap) {
+        applyAccountSnapshotToState(savedAccountSnap, nextKey);
+      } else if (prevKey === "guest_local") {
+        saveAccountDataToLocal(nextKey, buildAccountDataSnapshot(appState));
+      } else {
+        applyAccountSnapshotToState(null, nextKey);
+      }
+
+      appState.cloudAuth.syncStatus = "online";
+      appState.cloudAuth.lastError = "";
+      persistLocal(false);
+      renderAll();
+      showToast(`${mode === "signup" ? "Đăng ký" : "Đăng nhập"} thành công: ${nextUser.email}`);
+      await syncWithSupabase(true);
+    } catch (err) {
+      appState.cloudAuth.syncStatus = "error";
+      appState.cloudAuth.lastError = err && err.message ? err.message : "Lỗi đăng nhập Supabase";
+      persistLocal(false);
+      renderAll();
+      showToast(appState.cloudAuth.lastError);
+    }
+  }
+
+  async function signOutSupabase() {
+    const curKey = getAccountKey(appState.cloudAuth && appState.cloudAuth.user);
+    if (curKey && curKey !== "guest_local") {
+      saveAccountDataToLocal(curKey, buildAccountDataSnapshot(appState));
+    }
+
+    const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
+    const token = appState.cloudAuth.accessToken;
+    if (supabaseUrl && supabaseAnonKey && token) {
+      try {
+        await fetch(`${supabaseUrl}/auth/v1/logout`, {
+          method: "POST",
+          headers: {
+            "apikey": supabaseAnonKey,
+            "Authorization": `Bearer ${token}`
+          }
+        });
+      } catch (_) {}
+    }
+
+    appState.cloudAuth.user = null;
+    appState.cloudAuth.activeAccountKey = "guest_local";
+    appState.cloudAuth.accessToken = "";
+    appState.cloudAuth.refreshToken = "";
+    appState.cloudAuth.tokenExpiresAt = 0;
+    appState.cloudAuth.syncStatus = "offline";
+    appState.cloudAuth.lastError = "";
+
+    const guestSnap = await loadAccountDataFromLocal("guest_local");
+    applyAccountSnapshotToState(guestSnap, "guest_local");
+    persistLocal(false);
+    renderAll();
+    showToast("Đã đăng xuất và chuyển về dữ liệu cục bộ");
+  }
+
+  /* Month & Filter Helpers */
+  function getAvailableMonths() {
+    const set = new Set();
+    const now = new Date();
+    set.add(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);
+    appState.vehicles.forEach((v) => set.add(dateToMonthKey(v.importDate)));
+    appState.opExpenses.forEach((e) => set.add(dateToMonthKey(e.date)));
+    return Array.from(set).sort().reverse();
+  }
+
+  function getFilteredVehicles() {
+    const q = (appState.ui.searchQuery || "").trim().toLowerCase();
+    const filter = appState.ui.statusFilter || "all";
+    const allMonths = Boolean(appState.ui.allMonths);
+    const selMonth = appState.ui.selectedMonth;
+
+    return appState.vehicles
+      .filter((v) => {
+        if (!allMonths && selMonth) {
+          if (dateToMonthKey(v.importDate) !== selMonth) return false;
+        }
+        if (filter === "selling" && v.status === "sold") return false;
+        if (filter === "sold" && v.status !== "sold") return false;
+        if (filter === "jv" && !v.isJv) return false;
+
+        if (q) {
+          const hay = [
+            v.name,
+            v.variant,
+            v.year,
+            v.plate,
+            v.vin,
+            v.engineNo,
+            v.sellerName,
+            v.buyerName,
+            v.jv && v.jv.partnerName
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        const da = parseDateToObj(a.importDate);
+        const db = parseDateToObj(b.importDate);
+        const ta = da ? da.getTime() : 0;
+        const tb = db ? db.getTime() : 0;
+        return tb - ta;
+      });
+  }
+
+  /* Rendering */
+  function renderHeader() {
+    const logoBox = document.getElementById("headerBrandLogo");
+    const nameEl = document.getElementById("headerSalonName");
+    const accBtn = document.getElementById("btnHeaderAccount");
+
+    if (nameEl) nameEl.textContent = appState.salon.name || "Salon Xe Cũ Pro";
+    if (logoBox) {
+      if (appState.salon.logo) {
+        logoBox.innerHTML = `<img src="${appState.salon.logo}" alt="Logo" />`;
+      } else {
+        const initials = (appState.salon.name || "SX")
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
+        logoBox.textContent = initials || "SX";
+      }
+    }
+
+    if (accBtn) {
+      const u = appState.cloudAuth && appState.cloudAuth.user;
+      if (u && (u.email || u.name)) {
+        const shortName = (u.name || u.email.split("@")[0]);
+        accBtn.innerHTML = `<span>${shortName}</span>`;
+      } else {
+        accBtn.innerHTML = `<span>Tài khoản</span>`;
+      }
+    }
+  }
+
+  function renderInventoryKpis() {
+    const grid = document.getElementById("inventoryKpiGrid");
+    if (!grid) return;
+
+    const months = getAvailableMonths();
+    const curMonth = appState.ui.selectedMonth || months[0];
+
+    let openingCount = 0;
+    let openingMyCap = 0;
+    let importedCount = 0;
+    let importedTotalCap = 0;
+    let soldCount = 0;
+    let soldRevenue = 0;
+    let periodProfit = 0;
+    let endStockCount = 0;
+
+    appState.vehicles.forEach((v) => {
+      const vMonth = dateToMonthKey(v.importDate);
+      const st = computeVehicleSettlement(v);
+      const isSoldInPeriod = v.status === "sold" && dateToMonthKey(v.sellDate || v.importDate) === curMonth;
+
+      if (appState.ui.allMonths) {
+        importedCount += 1;
+        importedTotalCap += st.totalCapital;
+        if (v.status === "sold") {
+          soldCount += 1;
+          soldRevenue += st.sellPrice;
+          periodProfit += st.myProfit;
+        } else {
+          endStockCount += 1;
+        }
+      } else {
+        const isOpenBeforeMonth = vMonth < curMonth && (v.status !== "sold" || dateToMonthKey(v.sellDate || v.importDate) >= curMonth);
+        if (isOpenBeforeMonth) {
+          openingCount += 1;
+          openingMyCap += st.myCapital;
+        }
+        if (vMonth === curMonth) {
+          importedCount += 1;
+          importedTotalCap += st.totalCapital;
+        }
+        if (isSoldInPeriod) {
+          soldCount += 1;
+          soldRevenue += st.sellPrice;
+          periodProfit += st.myProfit;
+        }
+        if (vMonth <= curMonth && v.status !== "sold") {
+          endStockCount += 1;
+        }
+      }
+    });
+
+    const profitClass = periodProfit > 0 ? "success" : (periodProfit < 0 ? "danger" : "");
+
+    grid.innerHTML = `
+      <div class="kpi-card-sm">
+        <div class="kpi-label-sm">Tồn đầu kỳ</div>
+        <div class="kpi-val-sm">${openingCount} xe</div>
+        <div class="kpi-sub-sm">Vốn mình: ${formatMoney(openingMyCap)}</div>
+      </div>
+      <div class="kpi-card-sm">
+        <div class="kpi-label-sm">Nhập trong kỳ</div>
+        <div class="kpi-val-sm primary">${importedCount} xe</div>
+        <div class="kpi-sub-sm">Tổng vốn: ${formatMoney(importedTotalCap)}</div>
+      </div>
+      <div class="kpi-card-sm">
+        <div class="kpi-label-sm">Đã bán trong kỳ</div>
+        <div class="kpi-val-sm">${soldCount} xe</div>
+        <div class="kpi-sub-sm">DT: ${formatMoney(soldRevenue)}</div>
+      </div>
+      <div class="kpi-card-sm">
+        <div class="kpi-label-sm">Lợi nhuận ròng</div>
+        <div class="kpi-val-sm ${profitClass}">${formatMoney(periodProfit)}</div>
+        <div class="kpi-sub-sm">Tồn cuối kỳ: ${endStockCount} xe</div>
+      </div>
+    `;
+  }
+
+  function renderMonthSelect() {
+    const sel = document.getElementById("monthFilterSelect");
+    const allBtn = document.getElementById("btnAllMonths");
+    if (!sel) return;
+    const months = getAvailableMonths();
+    if (!months.includes(appState.ui.selectedMonth) && months.length > 0) {
+      appState.ui.selectedMonth = months[0];
+    }
+    sel.innerHTML = months.map((m) => `<option value="${m}">${monthKeyLabel(m)}</option>`).join("");
+    sel.value = appState.ui.selectedMonth || "";
+    if (allBtn) {
+      allBtn.classList.toggle("active", Boolean(appState.ui.allMonths));
+    }
+  }
+
+  function renderVehicleList() {
+    const container = document.getElementById("vehicleListContainer");
+    if (!container) return;
+
+    const list = getFilteredVehicles();
+    if (!list.length) {
+      container.innerHTML = `
+        <div class="card empty-state" style="grid-column:1 / -1;">
+          <div style="font-weight:700;margin-bottom:4px;">Chưa có xe nào phù hợp</div>
+          <div style="font-size:12px;">Bấm <strong>+ Nhập xe</strong> để thêm xe mới vào kho.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = list.map((v) => {
+      const st = computeVehicleSettlement(v);
+      const photos = Array.isArray(v.photos) ? v.photos : [];
+      const isSold = v.status === "sold";
+      const subTitle = [v.variant, v.year].filter(Boolean).join(" • ");
+      const metaParts = [];
+      if (v.plate) metaParts.push(`<strong>${v.plate}</strong>`);
+      if (v.importDate) metaParts.push(`Nhập ${v.importDate}`);
+
+      return `
+        <div class="vehicle-card" data-open-vehicle="${v.id}">
+          <div class="vehicle-thumb-box">
+            ${photos.length ? `<img src="${photos[0]}" alt="${v.name}" />` : `<span>Xe</span>`}
+            ${photos.length ? `<span class="photo-count-badge">${photos.length} ảnh</span>` : ""}
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-top-row">
+              <div>
+                <div class="vehicle-name">${v.name || "Xe chưa đặt tên"}</div>
+                ${subTitle ? `<div style="font-size:11.5px;color:var(--text-3);">${subTitle}</div>` : ""}
+              </div>
+              <span class="status-pill ${isSold ? "sold" : "selling"}">${isSold ? "Đã bán" : "Đang bán"}</span>
+            </div>
+            <div class="vehicle-meta-line">
+              <span>${metaParts.join(" • ")}</span>
+              ${v.isJv ? `<span class="jv-badge">Chung vốn ${st.myCapitalPct.toFixed(1)}%</span>` : ""}
+            </div>
+            <div class="vehicle-nums-grid">
+              <div>
+                <div class="v-num-label">${isSold ? "Giá bán" : "Giá mua"}</div>
+                <div class="v-num-val">${formatMoney(isSold ? st.sellPrice : v.buyPrice)}</div>
+              </div>
+              <div>
+                <div class="v-num-label">Chi phí xe</div>
+                <div class="v-num-val">${formatMoney(st.totalExp)}</div>
+              </div>
+              <div>
+                <div class="v-num-label">${isSold ? "Lãi của mình" : "Vốn của mình"}</div>
+                <div class="v-num-val" style="color:${isSold ? (st.myProfit >= 0 ? "var(--success)" : "var(--danger)") : "var(--primary)"}">${formatMoney(isSold ? st.myProfit : st.myCapital)}</div>
+              </div>
+            </div>
+            <div class="vehicle-card-actions">
+              <button type="button" class="mini-action-btn" data-edit-vehicle="${v.id}">Sửa</button>
+              <button type="button" class="mini-action-btn" data-open-vehicle="${v.id}">Chi tiết</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  /* Categories & Operations Tab */
+  function getAllOpCategories() {
+    const base = Array.isArray(appState.opCategories) && appState.opCategories.length
+      ? [...appState.opCategories]
+      : [...DEFAULT_OP_CATEGORIES];
+    const fromExpenses = (appState.opExpenses || []).map((e) => e.category).filter(Boolean);
+    fromExpenses.forEach((cat) => {
+      if (!base.includes(cat)) base.push(cat);
+    });
+    return base;
+  }
+
+  function renderOpCategoryOptions(selectEl, includeAll = false, selectedValue = "") {
+    if (!selectEl) return;
+    const cats = getAllOpCategories();
+    const parts = [];
+    if (includeAll) {
+      parts.push(`<option value="all">Tất cả hạng mục</option>`);
+    }
+    cats.forEach((c) => {
+      parts.push(`<option value="${c.replace(/"/g, "&quot;")}">${c}</option>`);
+    });
+    selectEl.innerHTML = parts.join("");
+    if (selectedValue && Array.from(selectEl.options).some((o) => o.value === selectedValue)) {
+      selectEl.value = selectedValue;
+    } else if (includeAll) {
+      selectEl.value = "all";
+    } else if (selectEl.options.length > 0) {
+      selectEl.selectedIndex = 0;
+    }
+  }
+
+  function renderOpCategoryTags() {
+    const cats = getAllOpCategories();
+    const htmlStr = cats.map((c) => {
+      const inUse = (appState.opExpenses || []).some((e) => e.category === c);
+      const canDelete = !inUse && cats.length > 1;
+      const safeAttr = c.replace(/"/g, "&quot;");
+      return `
+        <span class="cat-tag-pill">
+          <span>${c}</span>
+          ${canDelete ? `<button type="button" class="cat-tag-del" data-del-opcat="${safeAttr}" title="Xóa danh mục">✕</button>` : ""}
+        </span>
+      `;
+    }).join("");
+
+    const menuTagList = document.getElementById("menuCategoryTagList");
+    if (menuTagList) menuTagList.innerHTML = htmlStr;
+  }
+
+  function closeExpCategoryMenu() {
+    const pop = document.getElementById("expCategoryMenuPopover");
+    if (pop) pop.style.display = "none";
+  }
+
+  function renderOperationsTab() {
+    const months = getAvailableMonths();
+    const opMonthSel = document.getElementById("opMonthFilter");
+    const opCatSel = document.getElementById("opCategoryFilter");
+    if (opMonthSel) {
+      const opts = [`<option value="all">Tất cả các tháng</option>`].concat(
+        months.map((m) => `<option value="${m}">${monthKeyLabel(m)}</option>`)
+      );
+      opMonthSel.innerHTML = opts.join("");
+      opMonthSel.value = appState.ui.opMonth || "all";
+    }
+    if (opCatSel) {
+      renderOpCategoryOptions(opCatSel, true, appState.ui.opCategory || "all");
+    }
+    renderOpCategoryTags();
+
+    const filtered = appState.opExpenses.filter((e) => {
+      if (appState.ui.opMonth && appState.ui.opMonth !== "all") {
+        if (dateToMonthKey(e.date) !== appState.ui.opMonth) return false;
+      }
+      if (appState.ui.opCategory && appState.ui.opCategory !== "all") {
+        if (e.category !== appState.ui.opCategory) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      const da = parseDateToObj(a.date);
+      const db = parseDateToObj(b.date);
+      return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+    });
+
+    const totalFiltered = filtered.reduce((s, e) => s + parseMoney(e.amount), 0);
+    const kpiGrid = document.getElementById("opExpKpiGrid");
+    if (kpiGrid) {
+      kpiGrid.innerHTML = `
+        <div class="kpi-card-sm">
+          <div class="kpi-label-sm">Tổng chi vận hành</div>
+          <div class="kpi-val-sm danger">${formatMoney(totalFiltered)}</div>
+          <div class="kpi-sub-sm">${filtered.length} khoản chi</div>
+        </div>
+        <div class="kpi-card-sm">
+          <div class="kpi-label-sm">Chi phí xe đã phát sinh</div>
+          <div class="kpi-val-sm">${formatMoney(appState.vehicles.reduce((s, v) => s + getVehicleExpensesTotal(v), 0))}</div>
+          <div class="kpi-sub-sm">Gắn trực tiếp vào từng xe</div>
+        </div>
+      `;
+    }
+
+    const listEl = document.getElementById("opExpenseList");
+    if (!listEl) return;
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="card empty-state">Chưa có khoản chi vận hành nào.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((e) => `
+      <div class="list-row-item">
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:700;font-size:13px;">${e.category || "Khác"} • <span style="color:var(--danger);">${formatMoney(e.amount)}</span></div>
+          <div style="font-size:11.5px;color:var(--text-3);">${e.date || ""} ${e.note ? "• " + e.note : ""}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-action-btn" data-edit-op="${e.id}">Sửa</button>
+          <button type="button" class="mini-action-btn" data-del-op="${e.id}" style="color:var(--danger);">Xóa</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  /* Reports Tab */
+  function renderReportsTab() {
+    const typeSel = document.getElementById("reportPeriodType");
+    const valSel = document.getElementById("reportPeriodValue");
+    const box = document.getElementById("reportSummaryContent");
+    if (!typeSel || !valSel || !box) return;
+
+    const rType = appState.ui.reportType || "month";
+    typeSel.value = rType;
+
+    const months = getAvailableMonths();
+    const years = Array.from(new Set(months.map((m) => m.split("-")[0]).filter(Boolean))).sort().reverse();
+    const nowYear = String(new Date().getFullYear());
+    if (!years.includes(nowYear)) years.unshift(nowYear);
+
+    if (rType === "month") {
+      valSel.innerHTML = months.map((m) => `<option value="${m}">${monthKeyLabel(m)}</option>`).join("");
+      if (!months.includes(appState.ui.reportValue)) appState.ui.reportValue = months[0] || "";
+      valSel.value = appState.ui.reportValue;
+    } else if (rType === "quarter") {
+      const qOpts = [];
+      years.forEach((y) => {
+        [1, 2, 3, 4].forEach((q) => qOpts.push(`${y}-Q${q}`));
+      });
+      valSel.innerHTML = qOpts.map((qv) => `<option value="${qv}">${qv.replace("-Q", "Quý ")}</option>`).join("");
+      if (!qOpts.includes(appState.ui.reportValue)) appState.ui.reportValue = qOpts[0] || "";
+      valSel.value = appState.ui.reportValue;
+    } else {
+      valSel.innerHTML = years.map((y) => `<option value="${y}">Năm ${y}</option>`).join("");
+      if (!years.includes(appState.ui.reportValue)) appState.ui.reportValue = years[0] || nowYear;
+      valSel.value = appState.ui.reportValue;
+    }
+
+    const periodVal = valSel.value;
+    const matchPeriod = (dateStr) => {
+      const mk = dateToMonthKey(dateStr);
+      if (rType === "month") return mk === periodVal;
+      if (rType === "year") return mk.startsWith(periodVal + "-");
+      const [yStr, qPart] = periodVal.split("-Q");
+      const [vy, vm] = mk.split("-");
+      if (vy !== yStr) return false;
+      const mNum = parseInt(vm, 10);
+      const qNum = parseInt(qPart, 10);
+      return Math.ceil(mNum / 3) === qNum;
+    };
+
+    const soldVehicles = appState.vehicles.filter((v) => v.status === "sold" && matchPeriod(v.sellDate || v.importDate));
+    const revenue = soldVehicles.reduce((s, v) => s + parseMoney(v.sellPrice), 0);
+    const vehicleGrossProfit = soldVehicles.reduce((s, v) => s + computeVehicleSettlement(v).myProfit, 0);
+    const opCost = appState.opExpenses.filter((e) => matchPeriod(e.date)).reduce((s, e) => s + parseMoney(e.amount), 0);
+    const netProfit = vehicleGrossProfit - opCost;
+
+    box.innerHTML = `
+      <div class="kpi-grid-compact">
+        <div class="kpi-card-sm">
+          <div class="kpi-label-sm">Doanh thu xe bán</div>
+          <div class="kpi-val-sm primary">${formatMoney(revenue)}</div>
+          <div class="kpi-sub-sm">${soldVehicles.length} xe đã bán</div>
+        </div>
+        <div class="kpi-card-sm">
+          <div class="kpi-label-sm">Lãi gộp xe (phần mình)</div>
+          <div class="kpi-val-sm ${vehicleGrossProfit >= 0 ? "success" : "danger"}">${formatMoney(vehicleGrossProfit)}</div>
+          <div class="kpi-sub-sm">Đã trừ gốc &amp; chi phí xe</div>
+        </div>
+        <div class="kpi-card-sm">
+          <div class="kpi-label-sm">Chi phí vận hành</div>
+          <div class="kpi-val-sm danger">${formatMoney(opCost)}</div>
+          <div class="kpi-sub-sm">Trong kỳ báo cáo</div>
+        </div>
+        <div class="kpi-card-sm">
+          <div class="kpi-label-sm">Lợi nhuận ròng kỳ</div>
+          <div class="kpi-val-sm ${netProfit >= 0 ? "success" : "danger"}">${formatMoney(netProfit)}</div>
+          <div class="kpi-sub-sm">Sau chi phí vận hành</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Chi tiết xe đã bán trong kỳ</div>
+        ${soldVehicles.length ? `
+          <div class="report-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Xe</th>
+                  <th>Ngày bán</th>
+                  <th>Giá bán</th>
+                  <th>Chi phí</th>
+                  <th>Lãi của mình</th>
+                  <th>Thu về tổng</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${soldVehicles.map((v) => {
+                  const st = computeVehicleSettlement(v);
+                  return `
+                    <tr>
+                      <td><strong>${v.name}</strong><br/><span style="color:var(--text-3);">${v.plate || ""}</span></td>
+                      <td>${v.sellDate || ""}</td>
+                      <td>${formatMoney(st.sellPrice)}</td>
+                      <td>${formatMoney(st.totalExp)}</td>
+                      <td style="color:${st.myProfit >= 0 ? "var(--success)" : "var(--danger)"};font-weight:700;">${formatMoney(st.myProfit)}</td>
+                      <td style="font-weight:700;">${formatMoney(st.myTotalReturn)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : `<div class="empty-state" style="padding:18px 8px;">Chưa có xe bán trong kỳ này.</div>`}
+      </div>
+    `;
+  }
+
+  /* Account & Settings Tab */
+  function renderAccountTab() {
+    const statusCard = document.getElementById("accountStatusCard");
+    const displayCard = document.getElementById("displayModeCard");
+    const profileBox = document.getElementById("supabaseAccountProfileBox");
+    const authFormBox = document.getElementById("supabaseAuthFormBox");
+    const urlInput = document.getElementById("inputSupabaseUrl");
+    const keyInput = document.getElementById("inputSupabaseAnonKey");
+    const nameInput = document.getElementById("inputSalonName");
+    const phoneInput = document.getElementById("inputSalonPhone");
+    const addrInput = document.getElementById("inputSalonAddress");
+    const verEl = document.getElementById("appVersionDisplay");
+
+    if (verEl) {
+      verEl.textContent = detectAppVersionFromFilename();
+    }
+
+    const auth = appState.cloudAuth || {};
+    const disp = appState.displayPref || {};
+    const isOnline = navigator.onLine;
+    const isLoggedIn = Boolean(auth.user && auth.user.email);
+    const isSynced = Boolean(isLoggedIn && auth.accessToken && auth.syncStatus === "online");
+
+    if (authFormBox) {
+      authFormBox.style.display = isLoggedIn ? "none" : "block";
+    }
+
+    if (statusCard) {
+      let badgeHtml = `<span class="status-badge-inline offline">Chế độ Offline • Lưu cục bộ trên máy</span>`;
+      if (isSynced) {
+        badgeHtml = `<span class="status-badge-inline online">Đã kết nối Supabase Cloud</span>`;
+      } else if (auth.syncStatus === "error") {
+        badgeHtml = `<span class="status-badge-inline error">Cần kiểm tra kết nối Supabase</span>`;
+      }
+
+      statusCard.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div style="font-weight:700;font-size:13.5px;">Trạng thái lưu trữ &amp; đồng bộ</div>
+          ${badgeHtml}
+        </div>
+        <div style="font-size:12px;color:var(--text-2);">
+          Tài khoản dữ liệu: <strong>${isLoggedIn ? auth.user.email : "Chế độ cục bộ (chưa đăng nhập)"}</strong> •
+          Kho lưu trữ: <strong>${isLoggedIn ? "Supabase (user_backups)" : "Bộ nhớ trình duyệt / thiết bị"}</strong>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-top:3px;">
+          Mạng thiết bị: <strong>${isOnline ? "Có kết nối mạng" : "Đang ngoại tuyến (Offline)"}</strong> •
+          Đồng bộ lần cuối: <strong>${auth.lastSyncAt ? new Date(auth.lastSyncAt).toLocaleString("vi-VN") : "Chưa đồng bộ"}</strong>
+        </div>
+        ${auth.lastError ? `<div style="margin-top:6px;font-size:11.5px;color:var(--danger);">${auth.lastError}</div>` : ""}
+      `;
+    }
+
+    if (displayCard) {
+      const modeLabels = {
+        portrait: "Màn hình dọc",
+        landscape: "Màn hình ngang",
+        external: "Màn hình rời / TV"
+      };
+      const curModeText = modeLabels[currentDetectedDisplayMode] || "Tự động";
+      displayCard.innerHTML = `
+        <div class="section-title" style="margin-bottom:8px;">Màn hình động &amp; Màn hình rời / TV</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">
+          Bố cục hiện tại: <strong>${curModeText}</strong> (${window.innerWidth}×${window.innerHeight}px)
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row" for="prefAutoFullscreen">
+            <input type="checkbox" id="prefAutoFullscreen" ${disp.autoFullscreenOnOpen !== false ? "checked" : ""} />
+            <div>
+              <div style="font-weight:700;font-size:13px;">Tự mở toàn màn hình khi khởi động / chọn tệp</div>
+              <div style="font-size:11.5px;color:var(--text-3);">Tự động mở rộng full màn hình mượt mà mà không che popup khi gõ phím</div>
+            </div>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row" for="prefAutoExternalAlign">
+            <input type="checkbox" id="prefAutoExternalAlign" ${disp.autoExternalAlign !== false ? "checked" : ""} />
+            <div>
+              <div style="font-weight:700;font-size:13px;">Tự căn chỉnh khi xoay ngang hoặc kết nối TV / màn hình rời</div>
+              <div style="font-size:11.5px;color:var(--text-3);">Tự mở rộng lưới thẻ, bảng thống kê và modal phù hợp màn hình lớn</div>
+            </div>
+          </label>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Chế độ căn chỉnh khung hình</label>
+          <select id="prefLayoutOverride" class="form-control">
+            <option value="auto" ${(disp.layoutOverride || "auto") === "auto" ? "selected" : ""}>Tự động nhận diện (Dọc / Ngang / TV / Màn hình rời)</option>
+            <option value="portrait" ${disp.layoutOverride === "portrait" ? "selected" : ""}>Ưu tiên màn hình dọc</option>
+            <option value="landscape" ${disp.layoutOverride === "landscape" ? "selected" : ""}>Ưu tiên màn hình ngang</option>
+            <option value="external" ${disp.layoutOverride === "external" ? "selected" : ""}>Ưu tiên màn hình TV / Màn hình rời</option>
+          </select>
+        </div>
+      `;
+    }
+
+    const paletteCard = document.getElementById("themeColorPaletteCard");
+    if (paletteCard) {
+      const curAccent = appState.accentColor || "violet";
+      const isDark = appState.theme === "dark";
+      paletteCard.innerHTML = `
+        <div class="section-title" style="margin-bottom:6px;">Màu sắc giao diện</div>
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:8px;">Chọn bảng màu chủ đạo áp dụng ngay cho toàn bộ ứng dụng</div>
+        <div class="palette-grid">
+          ${UI_COLOR_PALETTES.map((p) => {
+            const dotColor = isDark ? p.darkHex : p.lightHex;
+            const activeCls = p.id === curAccent ? "active" : "";
+            return `
+              <button type="button" class="palette-swatch-btn ${activeCls}" data-select-palette="${p.id}">
+                <span class="palette-dot" style="background:${dotColor};"></span>
+                <span>${p.name}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    if (profileBox) {
+      if (auth.user && (auth.user.email || auth.user.name)) {
+        profileBox.innerHTML = `
+          <div class="list-row-item" style="margin-bottom:0;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;">
+                ${(auth.user.email || "U")[0].toUpperCase()}
+              </div>
+              <div>
+                <div style="font-weight:700;">${auth.user.email || auth.user.name}</div>
+                <div style="font-size:11.5px;color:var(--success);font-weight:600;">Đang sử dụng dữ liệu riêng của tài khoản này</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        profileBox.innerHTML = `<div style="font-size:12px;color:var(--text-3);">Chưa đăng nhập tài khoản đám mây. Dữ liệu vẫn được lưu an toàn trên thiết bị này.</div>`;
+      }
+    }
+
+    if (urlInput && document.activeElement !== urlInput) {
+      urlInput.value = auth.supabaseUrl || "";
+    }
+    if (keyInput && document.activeElement !== keyInput) {
+      keyInput.value = auth.supabaseAnonKey || "";
+    }
+    if (nameInput && document.activeElement !== nameInput) {
+      nameInput.value = appState.salon.name || "";
+    }
+    if (phoneInput && document.activeElement !== phoneInput) {
+      phoneInput.value = appState.salon.phone || "";
+    }
+    if (addrInput && document.activeElement !== addrInput) {
+      addrInput.value = appState.salon.address || "";
+    }
+  }
+
+  function renderAll() {
+    applyDynamicDisplayLayout();
+    renderHeader();
+    renderMonthSelect();
+    renderInventoryKpis();
+    renderVehicleList();
+    renderOperationsTab();
+    renderReportsTab();
+    renderAccountTab();
+    if (activeDetailVehicleId) {
+      renderVehicleDetail(activeDetailVehicleId);
+    }
+  }
+
+  function switchTab(tabName) {
+    appState.ui.activeTab = tabName;
+    document.querySelectorAll(".view-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `view-${tabName}`);
+    });
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+    });
+    const fab = document.getElementById("btnOpenAddVehicle");
+    if (fab) {
+      fab.style.display = tabName === "inventory" ? "inline-flex" : "none";
+    }
+    persistLocal(false);
+    renderAll();
+  }
+
+  /* Vehicle Form (Add & Edit) */
+  function updateJvFormVisibilityAndPreview() {
+    const chk = document.getElementById("vfIsJv");
+    const panel = document.getElementById("vfJvSection");
+    const modeSel = document.getElementById("vfJvProfitMode");
+    const customPctGroup = document.getElementById("vfJvCustomPctGroup");
+    const previewBox = document.getElementById("vfJvPreviewBox");
+
+    const isJv = Boolean(chk && chk.checked);
+    if (panel) panel.style.display = isJv ? "block" : "none";
+    if (!isJv || !previewBox) return;
+
+    const mode = modeSel ? modeSel.value : "capital";
+    if (customPctGroup) {
+      customPctGroup.style.display = mode === "custom" ? "block" : "none";
+    }
+
+    const myCap = parseMoney(document.getElementById("vfJvMyCapital")?.value);
+    const partnerCap = parseMoney(document.getElementById("vfJvPartnerCapital")?.value);
+    const totalCap = myCap + partnerCap;
+    const myPct = totalCap > 0 ? (myCap / totalCap) * 100 : 0;
+    const partnerPct = totalCap > 0 ? (partnerCap / totalCap) * 100 : 0;
+    const customPct = Number(document.getElementById("vfJvMyProfitPct")?.value);
+    const profitPct = mode === "custom" && Number.isFinite(customPct) ? customPct : myPct;
+
+    previewBox.innerHTML = `
+      <div class="calc-line"><span>Tổng vốn gốc chung:</span><strong>${formatMoney(totalCap)}</strong></div>
+      <div class="calc-line"><span>Tỷ lệ góp vốn:</span><strong>Mình ${myPct.toFixed(1)}% • Đối tác ${partnerPct.toFixed(1)}%</strong></div>
+      <div class="calc-line"><span>Tỷ lệ chia lãi (sau trừ chi phí):</span><strong>Mình ${profitPct.toFixed(1)}% • Đối tác ${(100 - profitPct).toFixed(1)}%</strong></div>
+      <div class="calc-line total"><span>Công thức thu về khi bán:</span><span>Gốc + Chi phí + Lãi</span></div>
+    `;
+  }
+
+  function renderFormPhotoPreviews() {
+    const pGrid = document.getElementById("vfPhotosPreview");
+    const sGrid = document.getElementById("vfSellerIdPreview");
+    if (pGrid) {
+      pGrid.innerHTML = draftVehiclePhotos.map((src, idx) => `
+        <div class="photo-tile">
+          <img src="${src}" alt="Ảnh xe ${idx + 1}" />
+          <button type="button" class="photo-tile-del" data-del-vphoto="${idx}">✕</button>
+        </div>
+      `).join("");
+    }
+    if (sGrid) {
+      sGrid.innerHTML = draftSellerIdPhotos.map((src, idx) => `
+        <div class="photo-tile">
+          <img src="${src}" alt="CCCD ${idx + 1}" />
+          <button type="button" class="photo-tile-del" data-del-sphoto="${idx}">✕</button>
+        </div>
+      `).join("");
+    }
+  }
+
+  function setFormStep(step) {
+    formStep = step;
+    document.getElementById("formStep1").style.display = step === 1 ? "block" : "none";
+    document.getElementById("formStep2").style.display = step === 2 ? "block" : "none";
+    document.getElementById("formStep3").style.display = step === 3 ? "block" : "none";
+
+    [1, 2, 3].forEach((n) => {
+      const pill = document.getElementById(`stepPill${n}`);
+      if (!pill) return;
+      pill.classList.toggle("active", n === step);
+      pill.classList.toggle("done", n < step);
+    });
+
+    document.getElementById("btnPrevStep").style.display = step > 1 ? "inline-flex" : "none";
+    document.getElementById("btnNextStep").style.display = step < 3 ? "inline-flex" : "none";
+    document.getElementById("btnSaveVehicleForm").style.display = step === 3 ? "inline-flex" : "none";
+    syncVisualViewportVars();
+  }
+
+  function openVehicleForm(vehicleId = null) {
+    editingVehicleId = vehicleId;
+    const v = vehicleId ? appState.vehicles.find((item) => item.id === vehicleId) : null;
+
+    document.getElementById("vehicleFormModalTitle").textContent = v ? "Chỉnh sửa thông tin xe" : "Nhập xe mới";
+    document.getElementById("vfName").value = v ? (v.name || "") : "";
+    document.getElementById("vfVariant").value = v ? (v.variant || "") : "";
+    document.getElementById("vfYear").value = v && v.year ? v.year : "";
+    document.getElementById("vfPlate").value = v ? (v.plate || "") : "";
+    document.getElementById("vfColor").value = v ? (v.color || "") : "";
+    document.getElementById("vfVin").value = v ? (v.vin || "") : "";
+    document.getElementById("vfEngineNo").value = v ? (v.engineNo || "") : "";
+
+    document.getElementById("vfImportDate").value = v ? (v.importDate || todayDDMMYYYY()) : todayDDMMYYYY();
+    document.getElementById("vfBuyPrice").value = v ? formatMoneyInputStr(v.buyPrice) : "";
+
+    const isJv = Boolean(v && v.isJv);
+    const jv = (v && v.jv) || {};
+    document.getElementById("vfIsJv").checked = isJv;
+    document.getElementById("vfJvPartnerName").value = jv.partnerName || "";
+    document.getElementById("vfJvMyCapital").value = jv.myCapital ? formatMoneyInputStr(jv.myCapital) : "";
+    document.getElementById("vfJvPartnerCapital").value = jv.partnerCapital ? formatMoneyInputStr(jv.partnerCapital) : "";
+    document.getElementById("vfJvProfitMode").value = jv.profitMode || "capital";
+    document.getElementById("vfJvMyProfitPct").value = jv.myProfitPct !== undefined ? jv.myProfitPct : "50";
+    document.getElementById("vfNote").value = v ? (v.note || "") : "";
+
+    document.getElementById("vfSellerName").value = v ? (v.sellerName || "") : "";
+    document.getElementById("vfSellerPhone").value = v ? (v.sellerPhone || "") : "";
+
+    draftVehiclePhotos = v && Array.isArray(v.photos) ? [...v.photos] : [];
+    draftSellerIdPhotos = v && Array.isArray(v.sellerIdPhotos) ? [...v.sellerIdPhotos] : [];
+
+    updateJvFormVisibilityAndPreview();
+    renderFormPhotoPreviews();
+    setFormStep(1);
+    document.getElementById("vehicleFormModal").classList.add("open");
+    syncVisualViewportVars();
+  }
+
+  function closeVehicleForm() {
+    document.getElementById("vehicleFormModal").classList.remove("open");
+    editingVehicleId = null;
+  }
+
+  function saveVehicleFromForm() {
+    const name = (document.getElementById("vfName").value || "").trim();
+    if (!name) {
+      showToast("Vui lòng nhập tên xe");
+      setFormStep(1);
+      return;
+    }
+
+    const importDate = (document.getElementById("vfImportDate").value || "").trim() || todayDDMMYYYY();
+    if (!parseDateToObj(importDate)) {
+      showToast("Ngày nhập xe cần đúng định dạng DD/MM/YYYY");
+      setFormStep(2);
+      return;
+    }
+
+    const buyPrice = parseMoney(document.getElementById("vfBuyPrice").value);
+    const isJv = Boolean(document.getElementById("vfIsJv").checked);
+    const myCapital = isJv ? parseMoney(document.getElementById("vfJvMyCapital").value) : buyPrice;
+    const partnerCapital = isJv ? parseMoney(document.getElementById("vfJvPartnerCapital").value) : 0;
+
+    const existing = editingVehicleId ? appState.vehicles.find((x) => x.id === editingVehicleId) : null;
+    const record = {
+      id: existing ? existing.id : uid("car"),
+      name,
+      variant: (document.getElementById("vfVariant").value || "").trim(),
+      year: (document.getElementById("vfYear").value || "").trim(),
+      plate: (document.getElementById("vfPlate").value || "").trim().toUpperCase(),
+      color: (document.getElementById("vfColor").value || "").trim(),
+      vin: (document.getElementById("vfVin").value || "").trim(),
+      engineNo: (document.getElementById("vfEngineNo").value || "").trim(),
+      importDate,
+      buyPrice,
+      isJv,
+      jv: isJv ? {
+        partnerName: (document.getElementById("vfJvPartnerName").value || "").trim(),
+        myCapital,
+        partnerCapital,
+        profitMode: document.getElementById("vfJvProfitMode").value || "capital",
+        myProfitPct: Number(document.getElementById("vfJvMyProfitPct").value || 50)
+      } : null,
+      note: (document.getElementById("vfNote").value || "").trim(),
+      sellerName: (document.getElementById("vfSellerName").value || "").trim(),
+      sellerPhone: (document.getElementById("vfSellerPhone").value || "").trim(),
+      photos: [...draftVehiclePhotos],
+      sellerIdPhotos: [...draftSellerIdPhotos],
+      expenses: existing && Array.isArray(existing.expenses) ? existing.expenses : [],
+      payments: existing && Array.isArray(existing.payments) ? existing.payments : [],
+      buyerIdPhotos: existing && Array.isArray(existing.buyerIdPhotos) ? existing.buyerIdPhotos : [],
+      status: existing ? existing.status : "selling",
+      sellDate: existing ? (existing.sellDate || "") : "",
+      sellPrice: existing ? (existing.sellPrice || 0) : 0,
+      buyerName: existing ? (existing.buyerName || "") : "",
+      buyerPhone: existing ? (existing.buyerPhone || "") : "",
+      buyerNote: existing ? (existing.buyerNote || "") : "",
+      handedOver: existing ? Boolean(existing.handedOver) : false
+    };
+
+    if (existing) {
+      appState.vehicles = appState.vehicles.map((x) => (x.id === existing.id ? record : x));
+      showToast("Đã cập nhật thông tin xe");
+    } else {
+      appState.vehicles.unshift(record);
+      appState.ui.selectedMonth = dateToMonthKey(importDate);
+      appState.ui.allMonths = false;
+      showToast("Đã thêm xe mới vào kho");
+    }
+
+    persistLocal(true);
+    closeVehicleForm();
+    renderAll();
+  }
+
+  /* Vehicle Detail Modal */
+  function openVehicleDetail(vehicleId) {
+    const v = appState.vehicles.find((x) => x.id === vehicleId);
+    if (!v) return;
+    activeDetailVehicleId = vehicleId;
+    activeDetailTab = "overview";
+    document.querySelectorAll(".detail-tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-dtab") === "overview");
+    });
+    renderVehicleDetail(vehicleId);
+    document.getElementById("vehicleDetailModal").classList.add("open");
+    syncVisualViewportVars();
+  }
+
+  function closeVehicleDetail() {
+    document.getElementById("vehicleDetailModal").classList.remove("open");
+    activeDetailVehicleId = null;
+  }
+
+  function renderVehicleDetail(vehicleId) {
+    const v = appState.vehicles.find((x) => x.id === vehicleId);
+    if (!v) return;
+    const st = computeVehicleSettlement(v);
+
+    document.getElementById("detailVehicleTitle").textContent = v.name || "Chi tiết xe";
+    document.getElementById("detailVehicleSub").textContent = [v.plate, v.importDate ? `Nhập ${v.importDate}` : "", v.status === "sold" ? "Đã bán" : "Đang bán"].filter(Boolean).join(" • ");
+
+    const content = document.getElementById("detailTabContent");
+    if (!content) return;
+
+    if (activeDetailTab === "overview") {
+      const photos = Array.isArray(v.photos) ? v.photos : [];
+      const idPhotos = Array.isArray(v.sellerIdPhotos) ? v.sellerIdPhotos : [];
+      const buyerIdPhotos = Array.isArray(v.buyerIdPhotos) ? v.buyerIdPhotos : [];
+      const isSold = v.status === "sold";
+      const payments = Array.isArray(v.payments) ? v.payments : [];
+      const totalPaid = getVehiclePaymentsTotal(v);
+      const sellVal = parseMoney(v.sellPrice);
+      const remaining = Math.max(0, sellVal - totalPaid);
+
+      const soldSectionHtml = isSold ? `
+        <div style="border-top:1px dashed var(--border);margin-top:8px;padding-top:8px;">
+          <div class="calc-line"><span>Giá bán:</span><strong style="color:var(--primary);">${formatMoney(sellVal)}</strong></div>
+          ${v.sellDate ? `<div class="calc-line"><span>Ngày bán:</span><strong>${v.sellDate}</strong></div>` : ""}
+          <div class="calc-line"><span>Khách mua:</span><strong>${v.buyerName || "-"} ${v.buyerPhone ? "(" + v.buyerPhone + ")" : ""}</strong></div>
+          <div class="calc-line"><span>Bàn giao xe:</span><strong style="color:${v.handedOver ? "var(--success)" : "var(--warning)"};">${v.handedOver ? "Đã bàn giao xe" : "Chưa bàn giao xe"}</strong></div>
+          <div class="calc-line"><span>Đã thanh toán:</span><strong style="color:var(--success);">${formatMoney(totalPaid)}</strong></div>
+          <div class="calc-line"><span>Còn lại phải thu:</span><strong style="color:${remaining > 0 ? "var(--warning)" : "var(--success)"};">${formatMoney(remaining)}</strong></div>
+          ${payments.length ? `
+            <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">
+              <div style="font-size:11.5px;font-weight:700;color:var(--text-2);margin-bottom:4px;">Lịch sử thanh toán (${payments.length} lần)</div>
+              ${payments.map((p, idx) => `
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;padding:3px 0;">
+                  <span>Lần ${payments.length - idx} (${p.date || "-"}): ${p.content || "Thanh toán"}</span>
+                  <strong style="color:var(--success);white-space:nowrap;">${formatMoney(p.amount)}</strong>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      ` : "";
+
+      content.innerHTML = `
+        <div class="card" style="margin-bottom:10px;">
+          <div class="calc-line"><span>Biển số / Năm / Màu:</span><strong>${[v.plate || "-", v.year || "-", v.color || "-"].join(" • ")}</strong></div>
+          <div class="calc-line"><span>Số khung / Số máy:</span><strong>${v.vin || "-"} / ${v.engineNo || "-"}</strong></div>
+          <div class="calc-line"><span>Giá mua vào:</span><strong>${formatMoney(v.buyPrice)}</strong></div>
+          <div class="calc-line"><span>Tổng chi phí xe:</span><strong>${formatMoney(st.totalExp)}</strong></div>
+          <div class="calc-line"><span>Chủ xe cũ:</span><strong>${v.sellerName || "-"} ${v.sellerPhone ? "(" + v.sellerPhone + ")" : ""}</strong></div>
+          ${soldSectionHtml}
+          ${v.note ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;color:var(--text-2);">${v.note}</div>` : ""}
+        </div>
+
+        <div class="section-title" style="font-size:13.5px;margin-bottom:6px;">Ảnh xe (${photos.length})</div>
+        ${photos.length ? `
+          <div class="photo-grid" style="margin-bottom:12px;">
+            ${photos.map((src, i) => `
+              <div class="photo-tile" data-zoom-img="${src}" data-zoom-cap="${v.name} - Ảnh ${i + 1}" style="cursor:pointer;">
+                <img src="${src}" alt="Ảnh xe ${i + 1}" />
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div style="font-size:12px;color:var(--text-3);margin-bottom:12px;">Chưa có ảnh xe. Bấm <strong>Sửa xe</strong> để thêm ảnh.</div>`}
+
+        <div class="section-title" style="font-size:13.5px;margin-bottom:6px;">Ảnh giấy tờ / CCCD chủ cũ (${idPhotos.length})</div>
+        ${idPhotos.length ? `
+          <div class="photo-grid" style="margin-bottom:12px;">
+            ${idPhotos.map((src, i) => `
+              <div class="photo-tile" data-zoom-img="${src}" data-zoom-cap="${v.name} - CCCD chủ cũ ${i + 1}" style="cursor:pointer;">
+                <img src="${src}" alt="CCCD chủ cũ ${i + 1}" />
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div style="font-size:12px;color:var(--text-3);margin-bottom:12px;">Chưa có ảnh giấy tờ chủ cũ.</div>`}
+
+        <div class="section-title" style="font-size:13.5px;margin-bottom:6px;">Ảnh CCCD người mua (${buyerIdPhotos.length})</div>
+        ${buyerIdPhotos.length ? `
+          <div class="photo-grid">
+            ${buyerIdPhotos.map((src, i) => `
+              <div class="photo-tile" data-zoom-img="${src}" data-zoom-cap="${v.name} - CCCD người mua ${i + 1}" style="cursor:pointer;">
+                <img src="${src}" alt="CCCD người mua ${i + 1}" />
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div style="font-size:12px;color:var(--text-3);">Chưa có ảnh CCCD người mua.</div>`}
+      `;
+    } else if (activeDetailTab === "expenses") {
+      const exps = Array.isArray(v.expenses) ? v.expenses : [];
+      content.innerHTML = `
+        <div class="card">
+          <div class="section-title" style="font-size:13.5px;margin-bottom:8px;">Thêm chi phí phát sinh cho xe</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Nội dung chi</label>
+              <input type="text" id="newCarExpTitle" class="form-control" placeholder="VD: Dọn nội thất, đăng kiểm..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số tiền (VNĐ)</label>
+              <input type="text" id="newCarExpAmount" class="form-control money-input" placeholder="0" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Ngày chi</label>
+              <input type="text" id="newCarExpDate" class="form-control" value="${todayDDMMYYYY()}" />
+            </div>
+            ${v.isJv ? `
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Bên chi tiền</label>
+                <select id="newCarExpPaidBy" class="form-control">
+                  <option value="me">Mình chi</option>
+                  <option value="partner">Đối tác chi</option>
+                  <option value="split">Chia theo tỷ lệ gốc</option>
+                </select>
+              </div>
+            ` : `
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Nguồn chi</label>
+                <input type="text" class="form-control" value="Salon" disabled />
+              </div>
+            `}
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddCarExpense" style="margin-top:10px;">+ Thêm chi phí xe</button>
+        </div>
+
+        <div class="calc-box" style="margin-bottom:10px;">
+          <div class="section-title" style="font-size:13.5px;margin-bottom:6px;">Bảng quyết toán vốn &amp; lãi (Gốc + Chi phí + Lãi)</div>
+          <div class="calc-line"><span>Tiền gốc của mình:</span><strong>${formatMoney(st.myCapital)} (${st.myCapitalPct.toFixed(1)}%)</strong></div>
+          ${v.isJv ? `
+            <div class="calc-line"><span>Tiền gốc đối tác (${v.jv?.partnerName || "Đối tác"}):</span><strong>${formatMoney(st.partnerCapital)} (${st.partnerCapitalPct.toFixed(1)}%)</strong></div>
+          ` : ""}
+          <div class="calc-line"><span>Tổng chi phí xe:</span><strong>${formatMoney(st.totalExp)}</strong></div>
+          ${v.isJv ? `
+            <div class="calc-line"><span>Chi phí xe: Mình chi / Đối tác chi:</span><strong>${formatMoney(st.myExp)} / ${formatMoney(st.partnerExp)}</strong></div>
+          ` : ""}
+          <div class="calc-line"><span>Lãi ròng sau trừ gốc &amp; chi phí:</span><strong style="color:${st.netProfit >= 0 ? "var(--success)" : "var(--danger)"};">${formatMoney(st.netProfit)}</strong></div>
+          ${v.isJv ? `
+            <div class="calc-line"><span>Lãi của mình / Đối tác:</span><strong>${formatMoney(st.myProfit)} / ${formatMoney(st.partnerProfit)}</strong></div>
+            <div class="calc-line total"><span>Thu về tổng của mình:</span><strong style="color:var(--primary);">${formatMoney(st.myTotalReturn)}</strong></div>
+            <div class="calc-line total"><span>Thu về tổng của đối tác:</span><strong style="color:var(--primary);">${formatMoney(st.partnerTotalReturn)}</strong></div>
+          ` : `
+            <div class="calc-line total"><span>Thu về tổng khi bán:</span><strong style="color:var(--primary);">${formatMoney(st.myTotalReturn)}</strong></div>
+          `}
+        </div>
+
+        <div>
+          ${exps.length ? exps.map((ex) => `
+            <div class="list-row-item">
+              <div>
+                <div style="font-weight:700;font-size:13px;">${ex.title || "Chi phí xe"} • <span style="color:var(--danger);">${formatMoney(ex.amount)}</span></div>
+                <div style="font-size:11.5px;color:var(--text-3);">${ex.date || ""} ${v.isJv ? "• " + (ex.paidBy === "partner" ? "Đối tác chi" : (ex.paidBy === "split" ? "Chia theo gốc" : "Mình chi")) : ""}</div>
+              </div>
+              <button type="button" class="mini-action-btn" data-del-carexp="${ex.id}" style="color:var(--danger);">Xóa</button>
+            </div>
+          `).join("") : `<div style="font-size:12px;color:var(--text-3);">Chưa có chi phí phát sinh cho xe này.</div>`}
+        </div>
+      `;
+    } else if (activeDetailTab === "sale") {
+      const payments = Array.isArray(v.payments) ? v.payments : [];
+      const totalPaid = getVehiclePaymentsTotal(v);
+      const sellVal = parseMoney(v.sellPrice);
+      const remaining = Math.max(0, sellVal - totalPaid);
+      const buyerIdPhotos = Array.isArray(v.buyerIdPhotos) ? v.buyerIdPhotos : [];
+
+      content.innerHTML = `
+        <div class="card">
+          <div class="section-title" style="font-size:13.5px;margin-bottom:8px;">Thông tin chốt bán &amp; khách mua</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Trạng thái xe</label>
+              <select id="detStatusSelect" class="form-control">
+                <option value="selling" ${v.status !== "sold" ? "selected" : ""}>Đang bán</option>
+                <option value="sold" ${v.status === "sold" ? "selected" : ""}>Đã bán</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ngày bán (DD/MM/YYYY)</label>
+              <input type="text" id="detSellDate" class="form-control" value="${v.sellDate || todayDDMMYYYY()}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Giá bán chốt (VNĐ)</label>
+            <input type="text" id="detSellPrice" class="form-control money-input" value="${v.sellPrice ? formatMoneyInputStr(v.sellPrice) : ""}" inputmode="numeric" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Tên khách mua</label>
+              <input type="text" id="detBuyerName" class="form-control" value="${v.buyerName || ""}" placeholder="Họ tên khách mua" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số điện thoại khách mua</label>
+              <input type="text" id="detBuyerPhone" class="form-control" value="${v.buyerPhone || ""}" placeholder="09xx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi chú hợp đồng / bàn giao</label>
+            <textarea id="detBuyerNote" class="form-control" placeholder="Thông tin sang tên, thanh toán...">${v.buyerNote || ""}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-row" for="detHandedOver">
+              <input type="checkbox" id="detHandedOver" ${v.handedOver ? "checked" : ""} />
+              <div>
+                <div style="font-weight:700;font-size:13px;">Đã bàn giao xe</div>
+                <div style="font-size:11.5px;color:var(--text-3);">Đánh dấu xe đã giao thực tế cho khách mua</div>
+              </div>
+            </label>
+          </div>
+          <button type="button" class="btn btn-success" id="btnSaveVehicleSale">Lưu trạng thái &amp; chốt bán</button>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="font-size:13.5px;margin-bottom:8px;">Các lần thanh toán của khách</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Số tiền thanh toán (VNĐ) *</label>
+              <input type="text" id="newPayAmount" class="form-control money-input" placeholder="0" inputmode="numeric" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ngày thanh toán (DD/MM/YYYY)</label>
+              <input type="text" id="newPayDate" class="form-control" value="${todayDDMMYYYY()}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nội dung thanh toán</label>
+            <input type="text" id="newPayContent" class="form-control" placeholder="VD: Đặt cọc giữ xe, Thanh toán đợt 1, Sang tên..." />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddBuyerPayment">+ Thêm lần thanh toán</button>
+
+          <div class="calc-box" style="margin-top:10px;margin-bottom:10px;">
+            <div class="calc-line"><span>Giá bán chốt:</span><strong>${formatMoney(sellVal)}</strong></div>
+            <div class="calc-line"><span>Tổng đã thanh toán:</span><strong style="color:var(--success);">${formatMoney(totalPaid)}</strong></div>
+            <div class="calc-line total"><span>Còn lại phải thu:</span><strong style="color:${remaining > 0 ? "var(--warning)" : "var(--success)"};">${formatMoney(remaining)}</strong></div>
+          </div>
+
+          <div>
+            ${payments.length ? payments.map((p, idx) => `
+              <div class="payment-item-card">
+                <div class="payment-item-top">
+                  <span style="font-weight:700;font-size:13px;color:var(--success);">Lần ${payments.length - idx}: ${formatMoney(p.amount)}</span>
+                  <button type="button" class="mini-action-btn" data-del-pay="${p.id}" style="color:var(--danger);">Xóa</button>
+                </div>
+                <div style="font-size:12px;color:var(--text);font-weight:600;">${p.content || "Thanh toán tiền xe"}</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:2px;">Ngày thanh toán: ${p.date || ""}</div>
+              </div>
+            `).join("") : `<div style="font-size:12px;color:var(--text-3);">Chưa ghi nhận lần thanh toán nào.</div>`}
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="section-title" style="font-size:13.5px;margin-bottom:6px;">Ảnh căn cước (CCCD) người mua</div>
+          <input type="file" id="buyerIdPhotosInput" accept="image/*" multiple class="form-control" style="padding-top:7px;" />
+          ${buyerIdPhotos.length ? `
+            <div class="photo-grid">
+              ${buyerIdPhotos.map((src, i) => `
+                <div class="photo-tile">
+                  <img src="${src}" alt="CCCD người mua ${i + 1}" data-zoom-img="${src}" data-zoom-cap="${v.name} - CCCD người mua ${i + 1}" style="cursor:pointer;" />
+                  <button type="button" class="photo-tile-del" data-del-buyerid="${i}">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<div style="font-size:12px;color:var(--text-3);margin-top:8px;">Chưa tải ảnh CCCD người mua.</div>`}
+        </div>
+      `;
+    }
+  }
+
+  /* Op Expense Modal */
+  function openOpExpModal(expId = null) {
+    editingOpExpId = expId;
+    const item = expId ? appState.opExpenses.find((x) => x.id === expId) : null;
+    document.getElementById("opExpenseModalTitle").textContent = item ? "Sửa chi phí vận hành" : "Thêm chi phí vận hành";
+    document.getElementById("opExpDate").value = item ? (item.date || todayDDMMYYYY()) : todayDDMMYYYY();
+    const cats = getAllOpCategories();
+    const defaultCat = item && item.category ? item.category : (cats[0] || "Khác");
+    renderOpCategoryOptions(document.getElementById("opExpCategory"), false, defaultCat);
+    document.getElementById("opExpAmount").value = item ? formatMoneyInputStr(item.amount) : "";
+    document.getElementById("opExpNote").value = item ? (item.note || "") : "";
+    closeExpCategoryMenu();
+    document.getElementById("opExpenseModal").classList.add("open");
+    syncVisualViewportVars();
+  }
+
+  function closeOpExpModal() {
+    closeExpCategoryMenu();
+    document.getElementById("opExpenseModal").classList.remove("open");
+    editingOpExpId = null;
+  }
+
+  function saveOpExp() {
+    const date = (document.getElementById("opExpDate").value || "").trim() || todayDDMMYYYY();
+    const category = document.getElementById("opExpCategory").value || "Khác";
+    const amount = parseMoney(document.getElementById("opExpAmount").value);
+    const note = (document.getElementById("opExpNote").value || "").trim();
+
+    if (amount <= 0) {
+      showToast("Vui lòng nhập số tiền chi phí lớn hơn 0");
+      return;
+    }
+
+    if (category && !getAllOpCategories().includes(category)) {
+      appState.opCategories = [...getAllOpCategories(), category];
+    }
+
+    if (editingOpExpId) {
+      appState.opExpenses = appState.opExpenses.map((x) => (x.id === editingOpExpId ? { ...x, date, category, amount, note } : x));
+      showToast("Đã cập nhật chi phí vận hành");
+    } else {
+      appState.opExpenses.unshift({ id: uid("op"), date, category, amount, note });
+      showToast("Đã thêm chi phí vận hành");
+    }
+
+    persistLocal(true);
+    closeOpExpModal();
+    renderAll();
+  }
+
+  /* Export CSV / JSON */
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportCsv() {
+    const headers = ["Ten xe", "Bien so", "Ngay nhap", "Trang thai", "Gia mua", "Chi phi xe", "Gia ban", "Da thanh toan", "Lai cua minh", "Thu ve tong"];
+    const rows = appState.vehicles.map((v) => {
+      const st = computeVehicleSettlement(v);
+      const paid = getVehiclePaymentsTotal(v);
+      return [
+        v.name || "",
+        v.plate || "",
+        v.importDate || "",
+        v.status === "sold" ? "Da ban" : "Dang ban",
+        st.myCapital,
+        st.totalExp,
+        st.sellPrice,
+        paid,
+        st.myProfit,
+        st.myTotalReturn
+      ].map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",");
+    });
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+    downloadFile(`salon_xe_cu_${todayDDMMYYYY().replace(/\//g, "-")}.csv`, csv, "text/csv;charset=utf-8;");
+    showToast("Đã xuất file CSV");
+  }
+
+  function exportJson() {
+    const payload = JSON.stringify({
+      updatedAt: appState.updatedAt,
+      salon: appState.salon,
+      opCategories: appState.opCategories,
+      vehicles: appState.vehicles,
+      opExpenses: appState.opExpenses
+    }, null, 2);
+    downloadFile(`salon_xe_cu_backup_${todayDDMMYYYY().replace(/\//g, "-")}.json`, payload, "application/json");
+    showToast("Đã tải file sao lưu JSON");
+  }
+
+  /* Caret-safe money formatting */
+  function formatMoneyInputElement(inputEl) {
+    const oldVal = inputEl.value;
+    const raw = parseMoney(oldVal);
+    const formatted = raw ? Math.round(raw).toLocaleString("vi-VN") : "";
+    if (oldVal === formatted) return;
+
+    const selStart = inputEl.selectionStart || oldVal.length;
+    const digitsBeforeCaret = oldVal.slice(0, selStart).replace(/[^\d]/g, "").length;
+
+    inputEl.value = formatted;
+
+    let newCaret = formatted.length;
+    if (digitsBeforeCaret > 0) {
+      let seenDigits = 0;
+      for (let i = 0; i < formatted.length; i++) {
+        if (/\d/.test(formatted[i])) {
+          seenDigits++;
+          if (seenDigits === digitsBeforeCaret) {
+            newCaret = i + 1;
+            break;
+          }
+        }
+      }
+    } else {
+      newCaret = 0;
+    }
+
+    try {
+      inputEl.setSelectionRange(newCaret, newCaret);
+    } catch (_) {}
+  }
+
+  /* Event Wiring */
+  function bindEvents() {
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.getElementById("btnToggleFullscreen")?.addEventListener("click", toggleFullscreenMode);
+    document.getElementById("btnHeaderAccount")?.addEventListener("click", () => switchTab("account"));
+    document.getElementById("btnQuickSync")?.addEventListener("click", () => syncWithSupabase(true));
+    document.getElementById("btnSyncNow")?.addEventListener("click", () => syncWithSupabase(true));
+    document.getElementById("btnSupabaseSignIn")?.addEventListener("click", () => handleSupabaseAuth("signin"));
+    document.getElementById("btnSupabaseSignUp")?.addEventListener("click", () => handleSupabaseAuth("signup"));
+    document.getElementById("btnSupabaseSignOut")?.addEventListener("click", signOutSupabase);
+    document.getElementById("btnSaveSupabaseConfig")?.addEventListener("click", () => saveSupabaseConfigFromInputs(true));
+
+    document.getElementById("btnToggleTheme")?.addEventListener("click", () => {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      persistLocal(false);
+      renderAccountTab();
+    });
+
+    document.getElementById("displayModeCard")?.addEventListener("change", (e) => {
+      appState.displayPref = appState.displayPref || {};
+      if (e.target.id === "prefAutoFullscreen") {
+        appState.displayPref.autoFullscreenOnOpen = Boolean(e.target.checked);
+        if (appState.displayPref.autoFullscreenOnOpen) {
+          fullscreenRetryArmed = true;
+          requestDynamicFullscreen(true);
+        }
+      } else if (e.target.id === "prefAutoExternalAlign") {
+        appState.displayPref.autoExternalAlign = Boolean(e.target.checked);
+      } else if (e.target.id === "prefLayoutOverride") {
+        appState.displayPref.layoutOverride = e.target.value || "auto";
+      }
+      persistLocal(false);
+      applyDynamicDisplayLayout();
+      renderAccountTab();
+    });
+
+    document.getElementById("themeColorPaletteCard")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select-palette]");
+      if (!btn) return;
+      const palId = btn.getAttribute("data-select-palette");
+      if (!palId) return;
+      appState.accentColor = palId;
+      applyTheme();
+      persistLocal(false);
+      renderAccountTab();
+      const found = UI_COLOR_PALETTES.find((p) => p.id === palId);
+      showToast(`Đã đổi màu giao diện sang ${found ? found.name : palId}`);
+    });
+
+    document.getElementById("monthFilterSelect")?.addEventListener("change", (e) => {
+      appState.ui.selectedMonth = e.target.value;
+      appState.ui.allMonths = false;
+      persistLocal(false);
+      renderInventoryKpis();
+      renderVehicleList();
+    });
+
+    document.getElementById("btnPrevMonth")?.addEventListener("click", () => {
+      const months = getAvailableMonths();
+      const idx = months.indexOf(appState.ui.selectedMonth);
+      if (idx >= 0 && idx + 1 < months.length) {
+        appState.ui.selectedMonth = months[idx + 1];
+        appState.ui.allMonths = false;
+        persistLocal(false);
+        renderMonthSelect();
+        renderInventoryKpis();
+        renderVehicleList();
+      }
+    });
+
+    document.getElementById("btnNextMonth")?.addEventListener("click", () => {
+      const months = getAvailableMonths();
+      const idx = months.indexOf(appState.ui.selectedMonth);
+      if (idx > 0) {
+        appState.ui.selectedMonth = months[idx - 1];
+        appState.ui.allMonths = false;
+        persistLocal(false);
+        renderMonthSelect();
+        renderInventoryKpis();
+        renderVehicleList();
+      }
+    });
+
+    document.getElementById("btnAllMonths")?.addEventListener("click", () => {
+      appState.ui.allMonths = !appState.ui.allMonths;
+      persistLocal(false);
+      renderMonthSelect();
+      renderInventoryKpis();
+      renderVehicleList();
+    });
+
+    document.getElementById("searchVehicleInput")?.addEventListener("input", (e) => {
+      appState.ui.searchQuery = e.target.value;
+      persistLocal(false);
+      renderVehicleList();
+    });
+
+    document.getElementById("statusFilterChips")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      appState.ui.statusFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll("#statusFilterChips [data-filter]").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      persistLocal(false);
+      renderVehicleList();
+    });
+
+    document.getElementById("btnOpenAddVehicle")?.addEventListener("click", () => openVehicleForm(null));
+    document.getElementById("btnCloseVehicleForm")?.addEventListener("click", closeVehicleForm);
+    document.getElementById("btnPrevStep")?.addEventListener("click", () => {
+      if (formStep > 1) setFormStep(formStep - 1);
+    });
+    document.getElementById("btnNextStep")?.addEventListener("click", () => {
+      if (formStep < 3) setFormStep(formStep + 1);
+    });
+    document.getElementById("btnSaveVehicleForm")?.addEventListener("click", saveVehicleFromForm);
+
+    document.getElementById("vfIsJv")?.addEventListener("change", updateJvFormVisibilityAndPreview);
+    document.getElementById("vfJvProfitMode")?.addEventListener("change", updateJvFormVisibilityAndPreview);
+    document.getElementById("vfJvMyCapital")?.addEventListener("input", updateJvFormVisibilityAndPreview);
+    document.getElementById("vfJvPartnerCapital")?.addEventListener("input", updateJvFormVisibilityAndPreview);
+    document.getElementById("vfJvMyProfitPct")?.addEventListener("input", updateJvFormVisibilityAndPreview);
+
+    document.getElementById("vfPhotosInput")?.addEventListener("change", async (e) => {
+      await ensureAutoFullscreenOnInteraction();
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const compressed = await compressImageFile(f);
+        if (compressed) draftVehiclePhotos.push(compressed);
+      }
+      e.target.value = "";
+      renderFormPhotoPreviews();
+    });
+
+    document.getElementById("vfSellerIdInput")?.addEventListener("change", async (e) => {
+      await ensureAutoFullscreenOnInteraction();
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const compressed = await compressImageFile(f);
+        if (compressed) draftSellerIdPhotos.push(compressed);
+      }
+      e.target.value = "";
+      renderFormPhotoPreviews();
+    });
+
+    document.getElementById("vfPhotosPreview")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-vphoto]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-del-vphoto"));
+      draftVehiclePhotos.splice(idx, 1);
+      renderFormPhotoPreviews();
+    });
+
+    document.getElementById("vfSellerIdPreview")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-sphoto]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-del-sphoto"));
+      draftSellerIdPhotos.splice(idx, 1);
+      renderFormPhotoPreviews();
+    });
+
+    document.getElementById("vehicleListContainer")?.addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-vehicle]");
+      if (editBtn) {
+        e.stopPropagation();
+        openVehicleForm(editBtn.getAttribute("data-edit-vehicle"));
+        return;
+      }
+      const openCard = e.target.closest("[data-open-vehicle]");
+      if (openCard) {
+        openVehicleDetail(openCard.getAttribute("data-open-vehicle"));
+      }
+    });
+
+    document.getElementById("btnEditVehicleFromDetail")?.addEventListener("click", () => {
+      const id = activeDetailVehicleId;
+      closeVehicleDetail();
+      if (id) openVehicleForm(id);
+    });
+
+    document.getElementById("btnCloseVehicleDetail")?.addEventListener("click", closeVehicleDetail);
+    document.getElementById("btnCloseVehicleDetailFooter")?.addEventListener("click", closeVehicleDetail);
+
+    document.getElementById("detailTabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dtab]");
+      if (!btn) return;
+      activeDetailTab = btn.getAttribute("data-dtab");
+      document.querySelectorAll("#detailTabs [data-dtab]").forEach((b) => b.classList.toggle("active", b === btn));
+      if (activeDetailVehicleId) renderVehicleDetail(activeDetailVehicleId);
+    });
+
+    document.getElementById("detailTabContent")?.addEventListener("click", (e) => {
+      const v = appState.vehicles.find((x) => x.id === activeDetailVehicleId);
+      if (!v) return;
+
+      if (e.target.closest("#btnAddCarExpense")) {
+        const title = (document.getElementById("newCarExpTitle")?.value || "").trim() || "Chi phí xe";
+        const amount = parseMoney(document.getElementById("newCarExpAmount")?.value);
+        const date = (document.getElementById("newCarExpDate")?.value || "").trim() || todayDDMMYYYY();
+        const paidBy = document.getElementById("newCarExpPaidBy")?.value || "me";
+        if (amount <= 0) {
+          showToast("Vui lòng nhập số tiền chi phí");
+          return;
+        }
+        v.expenses = Array.isArray(v.expenses) ? v.expenses : [];
+        v.expenses.unshift({ id: uid("cexp"), title, amount, date, paidBy });
+        persistLocal(true);
+        renderAll();
+        showToast("Đã thêm chi phí cho xe");
+        return;
+      }
+
+      const delExpBtn = e.target.closest("[data-del-carexp]");
+      if (delExpBtn) {
+        const expId = delExpBtn.getAttribute("data-del-carexp");
+        v.expenses = (v.expenses || []).filter((x) => x.id !== expId);
+        persistLocal(true);
+        renderAll();
+        showToast("Đã xóa chi phí xe");
+        return;
+      }
+
+      if (e.target.closest("#btnSaveVehicleSale")) {
+        v.status = document.getElementById("detStatusSelect")?.value || "selling";
+        v.sellDate = (document.getElementById("detSellDate")?.value || "").trim();
+        v.sellPrice = parseMoney(document.getElementById("detSellPrice")?.value);
+        v.buyerName = (document.getElementById("detBuyerName")?.value || "").trim();
+        v.buyerPhone = (document.getElementById("detBuyerPhone")?.value || "").trim();
+        v.buyerNote = (document.getElementById("detBuyerNote")?.value || "").trim();
+        v.handedOver = Boolean(document.getElementById("detHandedOver")?.checked);
+        if (v.status === "sold" && v.sellDate) {
+          appState.ui.selectedMonth = dateToMonthKey(v.sellDate);
+          appState.ui.allMonths = false;
+        }
+        persistLocal(true);
+        renderAll();
+        showToast("Đã lưu thông tin chốt bán");
+        return;
+      }
+
+      if (e.target.closest("#btnAddBuyerPayment")) {
+        const amount = parseMoney(document.getElementById("newPayAmount")?.value);
+        const date = (document.getElementById("newPayDate")?.value || "").trim() || todayDDMMYYYY();
+        const content = (document.getElementById("newPayContent")?.value || "").trim() || "Thanh toán tiền xe";
+        if (amount <= 0) {
+          showToast("Vui lòng nhập số tiền thanh toán");
+          return;
+        }
+        const curPriceEl = document.getElementById("detSellPrice");
+        const curStatusEl = document.getElementById("detStatusSelect");
+        const curSellDateEl = document.getElementById("detSellDate");
+        const curBuyerNameEl = document.getElementById("detBuyerName");
+        const curBuyerPhoneEl = document.getElementById("detBuyerPhone");
+        const curBuyerNoteEl = document.getElementById("detBuyerNote");
+        if (curPriceEl) v.sellPrice = parseMoney(curPriceEl.value);
+        if (curStatusEl) v.status = curStatusEl.value || v.status;
+        if (curSellDateEl) v.sellDate = curSellDateEl.value.trim();
+        if (curBuyerNameEl) v.buyerName = curBuyerNameEl.value.trim();
+        if (curBuyerPhoneEl) v.buyerPhone = curBuyerPhoneEl.value.trim();
+        if (curBuyerNoteEl) v.buyerNote = curBuyerNoteEl.value.trim();
+        const curHandedOverEl = document.getElementById("detHandedOver");
+        if (curHandedOverEl) v.handedOver = Boolean(curHandedOverEl.checked);
+
+        v.payments = Array.isArray(v.payments) ? v.payments : [];
+        v.payments.unshift({ id: uid("pay"), amount, date, content });
+        persistLocal(true);
+        renderAll();
+        showToast("Đã thêm lần thanh toán");
+        return;
+      }
+
+      const delPayBtn = e.target.closest("[data-del-pay]");
+      if (delPayBtn) {
+        const payId = delPayBtn.getAttribute("data-del-pay");
+        v.payments = (v.payments || []).filter((p) => p.id !== payId);
+        persistLocal(true);
+        renderAll();
+        showToast("Đã xóa lần thanh toán");
+        return;
+      }
+
+      const delBuyerIdBtn = e.target.closest("[data-del-buyerid]");
+      if (delBuyerIdBtn) {
+        const idx = Number(delBuyerIdBtn.getAttribute("data-del-buyerid"));
+        v.buyerIdPhotos = (v.buyerIdPhotos || []).filter((_, i) => i !== idx);
+        persistLocal(true);
+        renderAll();
+        showToast("Đã xóa ảnh CCCD người mua");
+        return;
+      }
+
+      const zoomTile = e.target.closest("[data-zoom-img]");
+      if (zoomTile) {
+        const src = zoomTile.getAttribute("data-zoom-img");
+        const cap = zoomTile.getAttribute("data-zoom-cap") || "";
+        document.getElementById("lightboxImage").src = src;
+        document.getElementById("lightboxCaption").textContent = cap;
+        document.getElementById("btnDownloadLightboxImg").setAttribute("data-download-src", src);
+        document.getElementById("photoLightbox").classList.add("open");
+      }
+    });
+
+    document.getElementById("detailTabContent")?.addEventListener("change", async (e) => {
+      if (e.target && e.target.id === "buyerIdPhotosInput") {
+        await ensureAutoFullscreenOnInteraction();
+        const v = appState.vehicles.find((x) => x.id === activeDetailVehicleId);
+        if (!v) return;
+        const files = Array.from(e.target.files || []);
+        v.buyerIdPhotos = Array.isArray(v.buyerIdPhotos) ? v.buyerIdPhotos : [];
+        for (const f of files) {
+          const compressed = await compressImageFile(f);
+          if (compressed) v.buyerIdPhotos.push(compressed);
+        }
+        e.target.value = "";
+        persistLocal(true);
+        renderVehicleDetail(v.id);
+        showToast("Đã tải ảnh CCCD người mua");
+      }
+    });
+
+    document.getElementById("btnCloseLightbox")?.addEventListener("click", () => {
+      document.getElementById("photoLightbox").classList.remove("open");
+    });
+
+    document.getElementById("btnDownloadLightboxImg")?.addEventListener("click", (e) => {
+      const src = e.currentTarget.getAttribute("data-download-src");
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = `anh_xe_${Date.now()}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    document.getElementById("btnDeleteVehicle")?.addEventListener("click", () => {
+      if (!activeDetailVehicleId) return;
+      appState.vehicles = appState.vehicles.filter((x) => x.id !== activeDetailVehicleId);
+      persistLocal(true);
+      closeVehicleDetail();
+      renderAll();
+      showToast("Đã xóa xe khỏi kho");
+    });
+
+    /* Operations & Custom Category Events */
+    document.getElementById("btnOpenAddOpExp")?.addEventListener("click", () => openOpExpModal(null));
+    document.getElementById("btnCloseOpExpModal")?.addEventListener("click", closeOpExpModal);
+    document.getElementById("btnCancelOpExp")?.addEventListener("click", closeOpExpModal);
+    document.getElementById("btnSaveOpExp")?.addEventListener("click", saveOpExp);
+
+    document.getElementById("opMonthFilter")?.addEventListener("change", (e) => {
+      appState.ui.opMonth = e.target.value;
+      persistLocal(false);
+      renderOperationsTab();
+    });
+
+    document.getElementById("opCategoryFilter")?.addEventListener("change", (e) => {
+      appState.ui.opCategory = e.target.value;
+      persistLocal(false);
+      renderOperationsTab();
+    });
+
+    document.getElementById("opExpenseList")?.addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-op]");
+      if (editBtn) {
+        openOpExpModal(editBtn.getAttribute("data-edit-op"));
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-op]");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-del-op");
+        appState.opExpenses = appState.opExpenses.filter((x) => x.id !== id);
+        persistLocal(true);
+        renderAll();
+        showToast("Đã xóa khoản chi vận hành");
+      }
+    });
+
+    const addCustomCategory = (rawName, targetSelectId = null) => {
+      const clean = String(rawName || "").trim();
+      if (!clean) {
+        showToast("Vui lòng nhập tên hạng mục mới");
+        return false;
+      }
+      const existingCats = getAllOpCategories();
+      const matched = existingCats.find((c) => c.toLowerCase() === clean.toLowerCase());
+      const finalName = matched || clean;
+      if (!matched) {
+        appState.opCategories = [...existingCats, finalName];
+        persistLocal(true);
+      }
+      renderOpCategoryOptions(document.getElementById("opCategoryFilter"), true, appState.ui.opCategory || "all");
+      renderOpCategoryTags();
+      const modalSel = document.getElementById("opExpCategory");
+      if (modalSel) {
+        renderOpCategoryOptions(modalSel, false, targetSelectId === "opExpCategory" ? finalName : modalSel.value);
+      }
+      showToast(matched ? `Đã chọn hạng mục "${finalName}"` : `Đã thêm hạng mục "${finalName}"`);
+      return true;
+    };
+
+    document.getElementById("btnOpenExpMenu")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const pop = document.getElementById("expCategoryMenuPopover");
+      if (!pop) return;
+      const willOpen = pop.style.display === "none" || !pop.style.display;
+      pop.style.display = willOpen ? "block" : "none";
+      renderOpCategoryTags();
+      if (willOpen) {
+        document.getElementById("inputMenuNewCategory")?.focus();
+      }
+    });
+
+    document.getElementById("btnMenuSaveCategory")?.addEventListener("click", () => {
+      const inp = document.getElementById("inputMenuNewCategory");
+      if (addCustomCategory(inp ? inp.value : "", "opExpCategory")) {
+        if (inp) inp.value = "";
+        closeExpCategoryMenu();
+      }
+    });
+
+    document.getElementById("inputMenuNewCategory")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btnMenuSaveCategory")?.click();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("expCategoryMenuPopover");
+      if (!pop || pop.style.display === "none") return;
+      if (e.target.closest("#expCategoryMenuPopover") || e.target.closest("#btnOpenExpMenu")) return;
+      closeExpCategoryMenu();
+    });
+
+    document.getElementById("menuCategoryTagList")?.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-del-opcat]");
+      if (!delBtn) return;
+      const catName = delBtn.getAttribute("data-del-opcat");
+      const inUse = (appState.opExpenses || []).some((x) => x.category === catName);
+      if (inUse) {
+        showToast("Danh mục đang có khoản chi, không thể xóa");
+        return;
+      }
+      const nextCats = getAllOpCategories().filter((c) => c !== catName);
+      if (!nextCats.length) {
+        showToast("Cần giữ ít nhất 1 danh mục");
+        return;
+      }
+      appState.opCategories = nextCats;
+      if (appState.ui.opCategory === catName) {
+        appState.ui.opCategory = "all";
+      }
+      persistLocal(true);
+      renderOperationsTab();
+      renderOpCategoryOptions(document.getElementById("opExpCategory"), false, document.getElementById("opExpCategory")?.value || "");
+      showToast(`Đã xóa danh mục "${catName}"`);
+    });
+
+    /* Reports Events */
+    document.getElementById("reportPeriodType")?.addEventListener("change", (e) => {
+      appState.ui.reportType = e.target.value;
+      appState.ui.reportValue = "";
+      persistLocal(false);
+      renderReportsTab();
+    });
+
+    document.getElementById("reportPeriodValue")?.addEventListener("change", (e) => {
+      appState.ui.reportValue = e.target.value;
+      persistLocal(false);
+      renderReportsTab();
+    });
+
+    document.getElementById("btnExportCsv")?.addEventListener("click", exportCsv);
+    document.getElementById("btnExportJson")?.addEventListener("click", exportJson);
+
+    /* Account & Settings Events */
+    document.getElementById("btnSaveSalonInfo")?.addEventListener("click", async () => {
+      appState.salon.name = (document.getElementById("inputSalonName")?.value || "").trim() || "Salon Xe Cũ Pro";
+      appState.salon.phone = (document.getElementById("inputSalonPhone")?.value || "").trim();
+      appState.salon.address = (document.getElementById("inputSalonAddress")?.value || "").trim();
+      const logoFile = document.getElementById("inputSalonLogoFile")?.files?.[0];
+      if (logoFile) {
+        await ensureAutoFullscreenOnInteraction();
+        appState.salon.logo = await compressImageFile(logoFile, 300, 0.85);
+      }
+      saveSupabaseConfigFromInputs(false);
+      persistLocal(true);
+      renderAll();
+      showToast("Đã lưu thông tin salon");
+    });
+
+    document.getElementById("inputImportJsonFile")?.addEventListener("change", async (e) => {
+      await ensureAutoFullscreenOnInteraction();
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const keepAuth = appState.cloudAuth;
+          const keepTheme = appState.theme;
+          const keepAccent = appState.accentColor;
+          const keepDisplayPref = appState.displayPref;
+          appState = mergeState(parsed);
+          appState.cloudAuth = keepAuth;
+          appState.theme = keepTheme;
+          appState.accentColor = keepAccent;
+          appState.displayPref = keepDisplayPref;
+          applyTheme();
+          persistLocal(true);
+          renderAll();
+          showToast("Đã khôi phục dữ liệu từ file JSON");
+        } catch (_) {
+          showToast("File JSON không hợp lệ");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnResetLocalData")?.addEventListener("click", () => {
+      const keepAuth = appState.cloudAuth;
+      const keepTheme = appState.theme;
+      const keepAccent = appState.accentColor;
+      const keepDisplayPref = appState.displayPref;
+      appState = createDefaultState();
+      appState.cloudAuth = keepAuth;
+      appState.theme = keepTheme;
+      appState.accentColor = keepAccent;
+      appState.displayPref = keepDisplayPref;
+      applyTheme();
+      persistLocal(true);
+      renderAll();
+      showToast("Đã đặt lại dữ liệu cục bộ");
+    });
+
+    /* Caret-safe money input formatting */
+    document.addEventListener("input", (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains("money-input")) {
+        formatMoneyInputElement(e.target);
+      }
+    });
+
+    /* Bring focused input inside modal smoothly into view when keyboard appears */
+    document.addEventListener("focusin", (e) => {
+      const target = e.target;
+      if (!target || !(target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+      syncVisualViewportVars();
+      if (target.closest(".modal-body")) {
+        setTimeout(() => {
+          try {
+            target.scrollIntoView({ block: "center", behavior: "smooth" });
+          } catch (_) {}
+        }, 120);
+      }
+    });
+
+    /* Dynamic Orientation / External Monitor / TV / Fullscreen / VisualViewport listeners */
+    const onDisplayChange = () => {
+      const prevMode = currentDetectedDisplayMode;
+      applyDynamicDisplayLayout();
+      if (prevMode !== currentDetectedDisplayMode && appState.ui.activeTab === "account") {
+        renderAccountTab();
+      }
+    };
+
+    window.addEventListener("resize", onDisplayChange);
+    window.addEventListener("orientationchange", () => setTimeout(onDisplayChange, 120));
+    if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {
+      window.screen.orientation.addEventListener("change", () => setTimeout(onDisplayChange, 120));
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncVisualViewportVars);
+      window.visualViewport.addEventListener("scroll", syncVisualViewportVars);
+    }
+    document.addEventListener("fullscreenchange", () => {
+      updateFullscreenButtonUi();
+      syncVisualViewportVars();
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      updateFullscreenButtonUi();
+      syncVisualViewportVars();
+    });
+
+    /* Auto-fullscreen on first pointer/touch/click if browser blocked initial load fullscreen */
+    const onFirstUserGesture = () => {
+      if (appState.displayPref && appState.displayPref.autoFullscreenOnOpen !== false && fullscreenRetryArmed) {
+        if (!isCurrentlyFullscreen()) {
+          requestDynamicFullscreen(true);
+        } else {
+          fullscreenRetryArmed = false;
+        }
+      }
+    };
+    document.addEventListener("pointerdown", onFirstUserGesture, { passive: true });
+    document.addEventListener("click", onFirstUserGesture, { passive: true });
+
+    window.addEventListener("online", () => {
+      if (appState.cloudAuth && appState.cloudAuth.user && (appState.cloudAuth.accessToken || appState.cloudAuth.refreshToken)) {
+        syncWithSupabase(false);
+      } else {
+        renderAccountTab();
+      }
+    });
+
+    document.getElementById("btnTestConnection")?.addEventListener("click", async () => {
+      const resBox = document.getElementById("connectionTestResult");
+      const { supabaseUrl, supabaseAnonKey } = saveSupabaseConfigFromInputs(false);
+
+      if (resBox) {
+        resBox.style.display = "block";
+        resBox.innerHTML = "Đang kiểm tra kết nối Supabase...";
+      }
+
+      const checks = [];
+      checks.push(navigator.onLine ? "✅ Thiết bị có kết nối mạng" : "❌ Thiết bị đang ngoại tuyến (Offline)");
+
+      if (!supabaseUrl) {
+        checks.push("❌ Chưa nhập Supabase Project URL");
+      } else if (!/^https:\/\/[a-zA-Z0-9-]+\.supabase\.co$/.test(supabaseUrl)) {
+        checks.push("⚠️ Project URL chưa đúng dạng https://xxxx.supabase.co");
+      } else {
+        checks.push("✅ Định dạng Project URL hợp lệ");
+      }
+
+      if (!supabaseAnonKey) {
+        checks.push("❌ Chưa nhập Supabase Anon Public Key");
+      } else if (supabaseAnonKey.length < 30) {
+        checks.push("⚠️ Anon Public Key có vẻ quá ngắn, hãy kiểm tra lại");
+      } else {
+        checks.push("✅ Đã có Anon Public Key");
+      }
+
+      if (supabaseUrl && supabaseAnonKey && navigator.onLine) {
+        try {
+          const pingRes = await fetch(`${supabaseUrl}/rest/v1/${SUPABASE_TABLE}?select=user_id&limit=1`, {
+            headers: {
+              "apikey": supabaseAnonKey,
+              "Authorization": `Bearer ${appState.cloudAuth.accessToken || supabaseAnonKey}`
+            }
+          });
+          if (pingRes.ok) {
+            checks.push("✅ Kết nối tới máy chủ Supabase & bảng user_backups thành công");
+          } else {
+            checks.push(`❌ Máy chủ phản hồi mã ${pingRes.status} — hãy kiểm tra lại SQL tạo bảng user_backups hoặc Anon Key`);
+          }
+        } catch (_) {
+          checks.push("❌ Không kết nối được tới máy chủ Supabase");
+        }
+      }
+
+      if (resBox) {
+        resBox.innerHTML = `<div class="calc-box" style="margin-top:0;">${checks.map((c) => `<div class="calc-line"><span>${c}</span></div>`).join("")}</div>`;
+      }
+      showToast("Đã chạy kiểm tra kết nối");
+    });
+
+    window.addEventListener("offline", () => {
+      renderAccountTab();
+    });
+  }
+
+  async function init() {
+    let loadedRaw = null;
+    try {
+      const ls = localStorage.getItem(LOCAL_BACKUP_KEY);
+      if (ls) loadedRaw = JSON.parse(ls);
+    } catch (_) {}
+
+    const idbRaw = await loadFromIDB();
+    if (idbRaw && (!loadedRaw || (Date.parse(idbRaw.updatedAt || 0) || 0) >= (Date.parse(loadedRaw.updatedAt || 0) || 0))) {
+      loadedRaw = idbRaw;
+    }
+
+    appState = mergeState(loadedRaw);
+    if (!appState.cloudAuth.supabaseUrl && DEFAULT_SUPABASE_URL) {
+      appState.cloudAuth.supabaseUrl = DEFAULT_SUPABASE_URL;
+    }
+    if (!appState.cloudAuth.supabaseAnonKey && DEFAULT_SUPABASE_ANON_KEY) {
+      appState.cloudAuth.supabaseAnonKey = DEFAULT_SUPABASE_ANON_KEY;
+    }
+    const initAccKey = getAccountKey(appState.cloudAuth && appState.cloudAuth.user);
+    const savedInitAccSnap = await loadAccountDataFromLocal(initAccKey);
+    if (savedInitAccSnap && (Date.parse(savedInitAccSnap.updatedAt || 0) || 0) >= (Date.parse(appState.updatedAt || 0) || 0)) {
+      applyAccountSnapshotToState(savedInitAccSnap, initAccKey);
+    }
+    applyTheme();
+    applyDynamicDisplayLayout();
+    bindEvents();
+    renderAll();
+
+    if (appState.displayPref && appState.displayPref.autoFullscreenOnOpen !== false) {
+      requestDynamicFullscreen(true);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
