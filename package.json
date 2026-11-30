@@ -1,17 +1,14 @@
 {
-  "name": "salon-xe-cu-android",
-  "version": "1.0.0",
-  "description": "Salon Xe Cu - Quan ly mua ban o to & xe may (Capacitor Android build via GitHub Actions)",
+  "name": "salon-xe-cu",
+  "version": "2.3.37",
+  "description": "Salon Xe Cu Android application built with Capacitor",
+  "main": "www/index.html",
   "scripts": {
-    "cap:init": "npx cap init \"Salon Xe Cu\" \"com.hieuwill.salonxecu\" --web-dir www",
-    "cap:add:android": "npx cap add android",
-    "cap:sync": "npx cap sync android"
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
   },
   "dependencies": {
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^6.1.2"
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
   }
 }
