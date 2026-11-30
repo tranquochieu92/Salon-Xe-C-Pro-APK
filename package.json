@@ -1,9 +1,9 @@
 {
-  "name": "salon-h2-android",
+  "name": "salon-xe-cu-android",
   "version": "1.0.0",
-  "description": "Salon H2 - Quan ly mua ban o to & xe may (Capacitor Android build via GitHub Actions)",
+  "description": "Salon Xe Cu - Quan ly mua ban o to & xe may (Capacitor Android build via GitHub Actions)",
   "scripts": {
-    "cap:init": "npx cap init \"Salon H2\" \"com.hieuwill.salonh2\" --web-dir www",
+    "cap:init": "npx cap init \"Salon Xe Cu\" \"com.hieuwill.salonxecu\" --web-dir www",
     "cap:add:android": "npx cap add android",
     "cap:sync": "npx cap sync android"
   },
