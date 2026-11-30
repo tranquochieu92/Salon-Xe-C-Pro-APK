@@ -924,6 +924,187 @@
     color: var(--danger);
   }
 
+  /* Date Input with Quick Calendar Square Button & Popover */
+  .date-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .date-field-wrap .form-control.date-input-field {
+    padding-right: 40px;
+  }
+
+  .date-cal-square-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+  }
+
+  .date-cal-square-btn:hover {
+    background: var(--primary-soft);
+    border-color: rgba(var(--accent-rgb), 0.4);
+  }
+
+  .date-cal-square-btn:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .date-cal-square-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .custom-cal-popover {
+    position: fixed;
+    z-index: 1200;
+    width: 276px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    padding: 10px;
+    display: none;
+    user-select: none;
+  }
+
+  .custom-cal-popover.open {
+    display: block;
+  }
+
+  .cal-pop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .cal-pop-nav-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .cal-pop-nav-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .cal-pop-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    flex: 1;
+  }
+
+  .cal-pop-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-3);
+  }
+
+  .cal-pop-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  .cal-pop-day {
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cal-pop-day:hover:not(.empty) {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+
+  .cal-pop-day.today {
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .cal-pop-day.selected {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border-color: var(--primary) !important;
+    font-weight: 700;
+  }
+
+  .cal-pop-day.empty {
+    cursor: default;
+  }
+
+  .cal-pop-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+  }
+
+  .op-exp-thumb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .op-exp-thumb {
+    width: 44px;
+    height: 36px;
+    border-radius: 7px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: var(--surface-2);
+  }
+
   /* Photo Grid & Lightbox */
   .photo-grid {
     display: grid;
@@ -1557,7 +1738,7 @@
           <div class="section-title" style="margin-bottom:8px;">Thông tin phần mềm</div>
           <div class="calc-line"><span>Tên app:</span><strong>Salon Xe Cũ</strong></div>
           <div class="calc-line"><span>Tác giả:</span><strong>Hiếu Will</strong></div>
-          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.8</strong></div>
+          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.9</strong></div>
         </div>
       </section>
     </div>
@@ -1646,7 +1827,12 @@
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label">Ngày nhập xe (DD/MM/YYYY) *</label>
-              <input type="text" id="vfImportDate" class="form-control" placeholder="30/11/2026" />
+              <div class="date-field-wrap">
+                <input type="text" id="vfImportDate" class="form-control date-input-field" placeholder="30/11/2026" inputmode="numeric" />
+                <button type="button" class="date-cal-square-btn" data-cal-target="vfImportDate" title="Chọn ngày trên lịch" aria-label="Chọn ngày trên lịch">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
             </div>
             <div class="form-group">
               <label class="form-label">Giá mua vào tổng (VNĐ) *</label>
@@ -1773,7 +1959,12 @@
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label">Ngày chi (DD/MM/YYYY) *</label>
-            <input type="text" id="opExpDate" class="form-control" placeholder="30/11/2026" />
+            <div class="date-field-wrap">
+              <input type="text" id="opExpDate" class="form-control date-input-field" placeholder="30/11/2026" inputmode="numeric" />
+              <button type="button" class="date-cal-square-btn" data-cal-target="opExpDate" title="Chọn ngày trên lịch" aria-label="Chọn ngày trên lịch">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </button>
+            </div>
           </div>
           <div class="form-group">
             <label class="form-label">Hạng mục *</label>
@@ -1799,6 +1990,11 @@
           <label class="form-label">Nội dung chi tiết</label>
           <input type="text" id="opExpNote" class="form-control" placeholder="VD: Tiền thuê bãi tháng 11..." />
         </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Ảnh hóa đơn / chứng từ (chọn nhiều ảnh)</label>
+          <input type="file" id="opExpPhotosInput" accept="image/*" multiple class="form-control" style="padding-top:7px;" />
+          <div class="photo-grid" id="opExpPhotosPreview"></div>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" id="btnCancelOpExp">Hủy</button>
@@ -1821,6 +2017,23 @@
     </div>
   </div>
 
+  <!-- CUSTOM CALENDAR POPOVER -->
+  <div class="custom-cal-popover" id="customCalPopover" role="dialog" aria-label="Chọn ngày">
+    <div class="cal-pop-header">
+      <button type="button" class="cal-pop-nav-btn" id="calPopPrevMonth" title="Tháng trước">‹</button>
+      <div class="cal-pop-title" id="calPopTitle">Tháng 12 / 2026</div>
+      <button type="button" class="cal-pop-nav-btn" id="calPopNextMonth" title="Tháng sau">›</button>
+    </div>
+    <div class="cal-pop-weekdays">
+      <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+    </div>
+    <div class="cal-pop-days" id="calPopDaysGrid"></div>
+    <div class="cal-pop-footer">
+      <button type="button" class="mini-action-btn" id="calPopTodayBtn" style="color:var(--primary);font-weight:700;">Hôm nay</button>
+      <button type="button" class="mini-action-btn" id="calPopCloseBtn">Đóng</button>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
@@ -1832,7 +2045,7 @@
   const STORE_NAME = "app_state_store";
   const LOCAL_BACKUP_KEY = "salon_xe_cu_pro_state_v1";
   const ACCOUNT_VAULT_PREFIX = "salon_xe_cu_acc_";
-  const APP_FILE_SOURCE_NAME = "Salon Xe Cũ v2.3.3.8.html";
+  const APP_FILE_SOURCE_NAME = "Salon Xe Cũ v2.3.3.9.html";
   const DEFAULT_SUPABASE_URL = "https://dlskrrzpuugwdwlgczgv.supabase.co";
   const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_JyQU6Ia6Z9V0o6IX-OIhPg_aqdBISb8";
   const SUPABASE_TABLE = "user_backups";
@@ -1968,6 +2181,10 @@
   let activeDetailVehicleId = null;
   let activeDetailTab = "overview";
   let editingOpExpId = null;
+  let draftOpExpPhotos = [];
+  let activeCalTargetInputId = null;
+  let calViewYear = new Date().getFullYear();
+  let calViewMonth = new Date().getMonth();
   let autoSyncTimer = null;
   let isSyncingNow = false;
   function detectAppVersionFromFilename() {
@@ -1983,7 +2200,7 @@
         return "v" + m[1].replace(/_/g, ".");
       }
     }
-    return "v2.3.3.8";
+    return "v2.3.3.9";
   }
   let currentDetectedDisplayMode = "portrait";
   let fullscreenRetryArmed = true;
@@ -3105,18 +3322,26 @@
       return;
     }
 
-    listEl.innerHTML = filtered.map((e) => `
-      <div class="list-row-item">
+    listEl.innerHTML = filtered.map((e) => {
+      const photos = Array.isArray(e.photos) ? e.photos : [];
+      return `
+      <div class="list-row-item" style="align-items:flex-start;">
         <div style="min-width:0;flex:1;">
           <div style="font-weight:700;font-size:13px;">${e.category || "Khác"} • <span style="color:var(--danger);">${formatMoney(e.amount)}</span></div>
-          <div style="font-size:11.5px;color:var(--text-3);">${e.date || ""} ${e.note ? "• " + e.note : ""}</div>
+          <div style="font-size:11.5px;color:var(--text-3);">${e.date || ""} ${e.note ? "• " + e.note : ""} ${photos.length ? `• 📷 ${photos.length} ảnh` : ""}</div>
+          ${photos.length ? `
+            <div class="op-exp-thumb-row">
+              ${photos.map((src, idx) => `<img src="${src}" class="op-exp-thumb" alt="Ảnh chi phí ${idx + 1}" data-zoom-img="${src}" data-zoom-cap="${(e.category || "Chi phí vận hành") + (e.date ? " (" + e.date + ")" : "")} - Ảnh ${idx + 1}" />`).join("")}
+            </div>
+          ` : ""}
         </div>
-        <div style="display:flex;gap:6px;">
+        <div style="display:flex;gap:6px;flex-shrink:0;">
           <button type="button" class="mini-action-btn" data-edit-op="${e.id}">Sửa</button>
           <button type="button" class="mini-action-btn" data-del-op="${e.id}" style="color:var(--danger);">Xóa</button>
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   /* Reports Tab */
@@ -3528,6 +3753,7 @@
   }
 
   function closeVehicleForm() {
+    closeCustomCalendar();
     document.getElementById("vehicleFormModal").classList.remove("open");
     editingVehicleId = null;
   }
@@ -3619,6 +3845,7 @@
   }
 
   function closeVehicleDetail() {
+    closeCustomCalendar();
     document.getElementById("vehicleDetailModal").classList.remove("open");
     activeDetailVehicleId = null;
   }
@@ -3728,7 +3955,12 @@
           <div class="form-row-2">
             <div class="form-group" style="margin-bottom:0;">
               <label class="form-label">Ngày chi</label>
-              <input type="text" id="newCarExpDate" class="form-control" value="${todayDDMMYYYY()}" />
+              <div class="date-field-wrap">
+                <input type="text" id="newCarExpDate" class="form-control date-input-field" value="${todayDDMMYYYY()}" inputmode="numeric" />
+                <button type="button" class="date-cal-square-btn" data-cal-target="newCarExpDate" title="Chọn ngày trên lịch" aria-label="Chọn ngày trên lịch">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
             </div>
             ${v.isJv ? `
               <div class="form-group" style="margin-bottom:0;">
@@ -3801,7 +4033,12 @@
             </div>
             <div class="form-group">
               <label class="form-label">Ngày bán (DD/MM/YYYY)</label>
-              <input type="text" id="detSellDate" class="form-control" value="${v.sellDate || todayDDMMYYYY()}" />
+              <div class="date-field-wrap">
+                <input type="text" id="detSellDate" class="form-control date-input-field" value="${v.sellDate || todayDDMMYYYY()}" inputmode="numeric" />
+                <button type="button" class="date-cal-square-btn" data-cal-target="detSellDate" title="Chọn ngày trên lịch" aria-label="Chọn ngày trên lịch">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
             </div>
           </div>
           <div class="form-group">
@@ -3843,7 +4080,12 @@
             </div>
             <div class="form-group">
               <label class="form-label">Ngày thanh toán (DD/MM/YYYY)</label>
-              <input type="text" id="newPayDate" class="form-control" value="${todayDDMMYYYY()}" />
+              <div class="date-field-wrap">
+                <input type="text" id="newPayDate" class="form-control date-input-field" value="${todayDDMMYYYY()}" inputmode="numeric" />
+                <button type="button" class="date-cal-square-btn" data-cal-target="newPayDate" title="Chọn ngày trên lịch" aria-label="Chọn ngày trên lịch">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+              </div>
             </div>
           </div>
           <div class="form-group">
@@ -3891,6 +4133,17 @@
   }
 
   /* Op Expense Modal */
+  function renderOpExpPhotoPreviews() {
+    const box = document.getElementById("opExpPhotosPreview");
+    if (!box) return;
+    box.innerHTML = draftOpExpPhotos.map((src, i) => `
+      <div class="photo-tile">
+        <img src="${src}" alt="Ảnh chứng từ ${i + 1}" data-zoom-img="${src}" data-zoom-cap="Ảnh chứng từ chi phí ${i + 1}" style="cursor:pointer;" />
+        <button type="button" class="photo-tile-del" data-del-opphoto="${i}">✕</button>
+      </div>
+    `).join("");
+  }
+
   function openOpExpModal(expId = null) {
     editingOpExpId = expId;
     const item = expId ? appState.opExpenses.find((x) => x.id === expId) : null;
@@ -3901,6 +4154,8 @@
     renderOpCategoryOptions(document.getElementById("opExpCategory"), false, defaultCat);
     document.getElementById("opExpAmount").value = item ? formatMoneyInputStr(item.amount) : "";
     document.getElementById("opExpNote").value = item ? (item.note || "") : "";
+    draftOpExpPhotos = item && Array.isArray(item.photos) ? [...item.photos] : [];
+    renderOpExpPhotoPreviews();
     closeExpCategoryMenu();
     document.getElementById("opExpenseModal").classList.add("open");
     syncVisualViewportVars();
@@ -3908,15 +4163,22 @@
 
   function closeOpExpModal() {
     closeExpCategoryMenu();
+    closeCustomCalendar();
     document.getElementById("opExpenseModal").classList.remove("open");
     editingOpExpId = null;
+    draftOpExpPhotos = [];
   }
 
   function saveOpExp() {
     const date = (document.getElementById("opExpDate").value || "").trim() || todayDDMMYYYY();
+    if (!parseDateToObj(date)) {
+      showToast("Ngày chi cần đúng định dạng DD/MM/YYYY");
+      return;
+    }
     const category = document.getElementById("opExpCategory").value || "Khác";
     const amount = parseMoney(document.getElementById("opExpAmount").value);
     const note = (document.getElementById("opExpNote").value || "").trim();
+    const photos = [...draftOpExpPhotos];
 
     if (amount <= 0) {
       showToast("Vui lòng nhập số tiền chi phí lớn hơn 0");
@@ -3928,16 +4190,120 @@
     }
 
     if (editingOpExpId) {
-      appState.opExpenses = appState.opExpenses.map((x) => (x.id === editingOpExpId ? { ...x, date, category, amount, note } : x));
+      appState.opExpenses = appState.opExpenses.map((x) => (x.id === editingOpExpId ? { ...x, date, category, amount, note, photos } : x));
       showToast("Đã cập nhật chi phí vận hành");
     } else {
-      appState.opExpenses.unshift({ id: uid("op"), date, category, amount, note });
+      appState.opExpenses.unshift({ id: uid("op"), date, category, amount, note, photos });
       showToast("Đã thêm chi phí vận hành");
     }
 
     persistLocal(true);
     closeOpExpModal();
     renderAll();
+  }
+
+  /* Custom Calendar Popover & Smart Manual Date Formatting */
+  function formatDateDDMMYYYYObj(dt) {
+    const dd = String(dt.getDate()).padStart(2, "0");
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    const yyyy = dt.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function autoFormatManualDateInput(inputEl) {
+    if (!inputEl) return;
+    const raw = String(inputEl.value || "");
+    // Support pasting YYYY-MM-DD
+    const isoMatch = raw.trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (isoMatch) {
+      const yyyy = isoMatch[1];
+      const mm = isoMatch[2].padStart(2, "0");
+      const dd = isoMatch[3].padStart(2, "0");
+      inputEl.value = `${dd}/${mm}/${yyyy}`;
+      return;
+    }
+    const digits = raw.replace(/\D/g, "").slice(0, 8);
+    let out = "";
+    if (digits.length <= 2) {
+      out = digits;
+    } else if (digits.length <= 4) {
+      out = digits.slice(0, 2) + "/" + digits.slice(2);
+    } else {
+      out = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+    }
+    if (inputEl.value !== out) {
+      inputEl.value = out;
+    }
+  }
+
+  function renderCustomCalendarGrid() {
+    const pop = document.getElementById("customCalPopover");
+    const titleEl = document.getElementById("calPopTitle");
+    const gridEl = document.getElementById("calPopDaysGrid");
+    if (!pop || !titleEl || !gridEl) return;
+
+    titleEl.textContent = `Tháng ${calViewMonth + 1} / ${calViewYear}`;
+
+    const today = new Date();
+    const todayStr = formatDateDDMMYYYYObj(today);
+    const targetInput = activeCalTargetInputId ? document.getElementById(activeCalTargetInputId) : null;
+    const selectedDt = targetInput ? parseDateToObj(targetInput.value) : null;
+    const selectedStr = selectedDt ? formatDateDDMMYYYYObj(selectedDt) : "";
+
+    const firstDay = new Date(calViewYear, calViewMonth, 1);
+    const startWeekday = (firstDay.getDay() + 6) % 7; // Monday = 0 ... Sunday = 6
+    const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+    const cells = [];
+    for (let i = 0; i < startWeekday; i++) {
+      cells.push(`<span class="cal-pop-day empty"></span>`);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(calViewYear, calViewMonth, d);
+      const dStr = formatDateDDMMYYYYObj(dt);
+      const cls = ["cal-pop-day"];
+      if (dStr === todayStr) cls.push("today");
+      if (dStr === selectedStr) cls.push("selected");
+      cells.push(`<button type="button" class="${cls.join(" ")}" data-cal-pick="${dStr}">${d}</button>`);
+    }
+    gridEl.innerHTML = cells.join("");
+  }
+
+  function positionCustomCalendar(anchorEl) {
+    const pop = document.getElementById("customCalPopover");
+    if (!pop || !anchorEl) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = 276;
+    const popH = 315;
+    let left = rect.right - popW;
+    if (left < 10) left = Math.max(10, rect.left);
+    if (left + popW > window.innerWidth - 10) left = window.innerWidth - popW - 10;
+
+    let top = rect.bottom + 6;
+    if (top + popH > window.innerHeight - 10) {
+      top = Math.max(10, rect.top - popH - 6);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
+  function openCustomCalendarForInput(inputId, anchorEl = null) {
+    const inp = document.getElementById(inputId);
+    const pop = document.getElementById("customCalPopover");
+    if (!inp || !pop) return;
+    activeCalTargetInputId = inputId;
+    const parsed = parseDateToObj(inp.value) || new Date();
+    calViewYear = parsed.getFullYear();
+    calViewMonth = parsed.getMonth();
+    renderCustomCalendarGrid();
+    pop.classList.add("open");
+    positionCustomCalendar(anchorEl || inp.closest(".date-field-wrap") || inp);
+  }
+
+  function closeCustomCalendar() {
+    const pop = document.getElementById("customCalPopover");
+    if (pop) pop.classList.remove("open");
+    activeCalTargetInputId = null;
   }
 
 
@@ -4982,7 +5348,47 @@
       renderOperationsTab();
     });
 
+    document.getElementById("opExpPhotosInput")?.addEventListener("change", async (e) => {
+      await ensureAutoFullscreenOnInteraction();
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const compressed = await compressImageFile(f);
+        if (compressed) draftOpExpPhotos.push(compressed);
+      }
+      e.target.value = "";
+      renderOpExpPhotoPreviews();
+    });
+
+    document.getElementById("opExpPhotosPreview")?.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-del-opphoto]");
+      if (delBtn) {
+        const idx = Number(delBtn.getAttribute("data-del-opphoto"));
+        draftOpExpPhotos.splice(idx, 1);
+        renderOpExpPhotoPreviews();
+        return;
+      }
+      const zoomImg = e.target.closest("[data-zoom-img]");
+      if (zoomImg) {
+        const src = zoomImg.getAttribute("data-zoom-img");
+        const cap = zoomImg.getAttribute("data-zoom-cap") || "";
+        document.getElementById("lightboxImage").src = src;
+        document.getElementById("lightboxCaption").textContent = cap;
+        document.getElementById("btnDownloadLightboxImg").setAttribute("data-download-src", src);
+        document.getElementById("photoLightbox").classList.add("open");
+      }
+    });
+
     document.getElementById("opExpenseList")?.addEventListener("click", (e) => {
+      const zoomImg = e.target.closest("[data-zoom-img]");
+      if (zoomImg) {
+        const src = zoomImg.getAttribute("data-zoom-img");
+        const cap = zoomImg.getAttribute("data-zoom-cap") || "";
+        document.getElementById("lightboxImage").src = src;
+        document.getElementById("lightboxCaption").textContent = cap;
+        document.getElementById("btnDownloadLightboxImg").setAttribute("data-download-src", src);
+        document.getElementById("photoLightbox").classList.add("open");
+        return;
+      }
       const editBtn = e.target.closest("[data-edit-op]");
       if (editBtn) {
         openOpExpModal(editBtn.getAttribute("data-edit-op"));
@@ -4996,6 +5402,95 @@
         renderAll();
         showToast("Đã xóa khoản chi vận hành");
       }
+    });
+
+    /* Global Date Input Manual Formatting & Calendar Popover Events */
+    document.addEventListener("input", (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains("date-input-field")) {
+        autoFormatManualDateInput(e.target);
+        if (activeCalTargetInputId === e.target.id) {
+          const parsed = parseDateToObj(e.target.value);
+          if (parsed) {
+            calViewYear = parsed.getFullYear();
+            calViewMonth = parsed.getMonth();
+            renderCustomCalendarGrid();
+          }
+        }
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const calBtn = e.target.closest("[data-cal-target]");
+      if (calBtn) {
+        e.stopPropagation();
+        const targetId = calBtn.getAttribute("data-cal-target");
+        const pop = document.getElementById("customCalPopover");
+        if (pop && pop.classList.contains("open") && activeCalTargetInputId === targetId) {
+          closeCustomCalendar();
+        } else {
+          openCustomCalendarForInput(targetId, calBtn.closest(".date-field-wrap") || calBtn);
+        }
+        return;
+      }
+
+      const pickDayBtn = e.target.closest("[data-cal-pick]");
+      if (pickDayBtn) {
+        const picked = pickDayBtn.getAttribute("data-cal-pick");
+        if (activeCalTargetInputId) {
+          const targetInput = document.getElementById(activeCalTargetInputId);
+          if (targetInput) {
+            targetInput.value = picked;
+            targetInput.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+        closeCustomCalendar();
+        return;
+      }
+
+      const pop = document.getElementById("customCalPopover");
+      if (pop && pop.classList.contains("open")) {
+        if (!e.target.closest("#customCalPopover") && !e.target.closest(".date-input-field")) {
+          closeCustomCalendar();
+        }
+      }
+    });
+
+    document.getElementById("calPopPrevMonth")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      calViewMonth -= 1;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear -= 1;
+      }
+      renderCustomCalendarGrid();
+    });
+
+    document.getElementById("calPopNextMonth")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      calViewMonth += 1;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear += 1;
+      }
+      renderCustomCalendarGrid();
+    });
+
+    document.getElementById("calPopTodayBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const todayStr = todayDDMMYYYY();
+      if (activeCalTargetInputId) {
+        const targetInput = document.getElementById(activeCalTargetInputId);
+        if (targetInput) {
+          targetInput.value = todayStr;
+          targetInput.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+      closeCustomCalendar();
+    });
+
+    document.getElementById("calPopCloseBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeCustomCalendar();
     });
 
     const addCustomCategory = (rawName, targetSelectId = null) => {
