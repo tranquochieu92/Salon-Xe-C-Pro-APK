@@ -29,6 +29,13 @@ jobs:
       - name: Install Capacitor & build Android project
         run: |
           npm install
+          if [ ! -d "www" ]; then
+            mkdir -p www
+            cp -f *.html *.js *.css *.json www/ 2>/dev/null || true
+          fi
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
           cd android
           chmod +x gradlew
