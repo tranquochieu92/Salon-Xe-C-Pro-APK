@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6d28d9" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>Salon Xe Cũ Pro v2.3.3.8</title>
+<title>Salon Xe Cũ Pro v2.3.3.9</title>
 <style>
   :root {
     --bg: #f6f7fb;
@@ -1535,7 +1535,7 @@
           <div class="section-title" style="margin-bottom:8px;">Thông tin phần mềm</div>
           <div class="calc-line"><span>Tên app:</span><strong>Salon Xe Cũ</strong></div>
           <div class="calc-line"><span>Tác giả:</span><strong>Hiếu Will</strong></div>
-          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.8</strong></div>
+          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.9</strong></div>
         </div>
       </section>
     </div>
@@ -1946,6 +1946,8 @@
   let activeDetailVehicleId = null;
   let activeDetailTab = "overview";
   let editingOpExpId = null;
+  let autoSyncTimer = null;
+  let isSyncingNow = false;
   function detectAppVersionFromFilename() {
     const candidates = [APP_FILE_SOURCE_NAME];
     try {
@@ -1959,7 +1961,7 @@
         return "v" + m[1].replace(/_/g, ".");
       }
     }
-    return "v2.3.3.8";
+    return "v2.3.3.9";
   }
   let currentDetectedDisplayMode = "portrait";
   let fullscreenRetryArmed = true;
@@ -2235,7 +2237,22 @@
     }
   }
 
-  function persistLocal(touchUpdatedAt = true) {
+  function scheduleAutoCloudSync(delayMs = 1500) {
+    if (autoSyncTimer) {
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = null;
+    }
+    autoSyncTimer = setTimeout(() => {
+      autoSyncTimer = null;
+      const auth = appState && appState.cloudAuth;
+      if (!navigator.onLine) return;
+      if (!auth || !auth.user || !auth.user.id) return;
+      if (isSyncingNow) return;
+      syncWithSupabase(false, false);
+    }, delayMs);
+  }
+
+  function persistLocal(touchUpdatedAt = true, triggerCloudSync = true) {
     if (touchUpdatedAt) {
       appState.updatedAt = new Date().toISOString();
     }
@@ -2248,6 +2265,10 @@
       localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
     } catch (_) {}
     saveToIDB(appState);
+
+    if (touchUpdatedAt && triggerCloudSync) {
+      scheduleAutoCloudSync(1500);
+    }
   }
 
   function applyTheme() {
@@ -2420,7 +2441,7 @@
     const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
     appState.cloudAuth.supabaseUrl = supabaseUrl;
     appState.cloudAuth.supabaseAnonKey = supabaseAnonKey;
-    persistLocal(false);
+    persistLocal(false, false);
     if (showMsg) showToast("Đã lưu cấu hình máy chủ Supabase");
     return { supabaseUrl, supabaseAnonKey };
   }
@@ -2448,14 +2469,22 @@
       auth.accessToken = data.access_token;
       auth.refreshToken = data.refresh_token || auth.refreshToken;
       auth.tokenExpiresAt = Date.now() + (Number(data.expires_in || 3600) - 60) * 1000;
-      persistLocal(false);
+      persistLocal(false, false);
       return true;
     } catch (_) {
       return false;
     }
   }
 
-  async function syncWithSupabase(showFeedback = true) {
+  function hasMeaningfulData(snap) {
+    if (!snap || typeof snap !== "object") return false;
+    const vCount = Array.isArray(snap.vehicles) ? snap.vehicles.length : 0;
+    const eCount = Array.isArray(snap.opExpenses) ? snap.opExpenses.length : 0;
+    const hasSalonCustom = Boolean(snap.salon && (snap.salon.phone || snap.salon.address || snap.salon.logo || (snap.salon.name && snap.salon.name !== "Salon Xe Cũ")));
+    return vCount > 0 || eCount > 0 || hasSalonCustom;
+  }
+
+  async function syncWithSupabase(showFeedback = true, forceDownloadIfExists = false) {
     const auth = appState.cloudAuth;
     const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
 
@@ -2471,6 +2500,9 @@
       renderAll();
       return;
     }
+
+    if (isSyncingNow) return;
+    isSyncingNow = true;
 
     const syncBtn = document.getElementById("btnQuickSync");
     if (syncBtn) syncBtn.classList.add("spinning");
@@ -2496,21 +2528,41 @@
       const rows = await getRes.json();
       const remoteRow = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
       const remoteData = remoteRow && remoteRow.app_data && typeof remoteRow.app_data === "object" ? remoteRow.app_data : null;
+      const remoteHasData = hasMeaningfulData(remoteData);
+
+      const localSnapshot = buildAccountDataSnapshot(appState);
+      const localHasData = hasMeaningfulData(localSnapshot);
 
       const localTime = Date.parse(appState.updatedAt || 0) || 0;
       const remoteTime = remoteData && remoteData.updatedAt
         ? (Date.parse(remoteData.updatedAt) || 0)
         : (remoteRow && remoteRow.updated_at ? (Date.parse(remoteRow.updated_at) || 0) : 0);
 
-      if (remoteData && remoteTime > localTime && (Array.isArray(remoteData.vehicles) || Array.isArray(remoteData.opExpenses))) {
+      const shouldDownloadRemote = Boolean(
+        remoteData &&
+        (Array.isArray(remoteData.vehicles) || Array.isArray(remoteData.opExpenses)) &&
+        (
+          (forceDownloadIfExists && remoteHasData) ||
+          (!localHasData && remoteHasData) ||
+          (remoteTime > localTime && (remoteHasData || !localHasData))
+        )
+      );
+
+      if (shouldDownloadRemote) {
         applyAccountSnapshotToState(remoteData, accountKey);
         appState.cloudAuth.lastSyncAt = new Date().toISOString();
         appState.cloudAuth.syncStatus = "online";
         appState.cloudAuth.lastError = "";
         applyTheme();
         applyDynamicDisplayLayout();
-        persistLocal(false);
+        persistLocal(false, false);
         if (showFeedback) showToast(`Đã tải dữ liệu của ${auth.user.email || "tài khoản"} từ Supabase`);
+      } else if (!remoteHasData && !localHasData && forceDownloadIfExists) {
+        appState.cloudAuth.activeAccountKey = accountKey;
+        appState.cloudAuth.syncStatus = "online";
+        appState.cloudAuth.lastError = "";
+        persistLocal(false, false);
+        if (showFeedback) showToast(`Tài khoản ${auth.user.email || ""} chưa có dữ liệu trên đám mây`);
       } else {
         const snapshot = buildAccountDataSnapshot(appState);
         const upsertRes = await fetch(`${supabaseUrl}/rest/v1/${SUPABASE_TABLE}?on_conflict=user_id`, {
@@ -2523,7 +2575,7 @@
             user_id: auth.user.id,
             email: auth.user.email || "",
             app_data: snapshot,
-            updated_at: new Date().toISOString()
+            updated_at: snapshot.updatedAt || new Date().toISOString()
           })
         });
 
@@ -2536,15 +2588,16 @@
         appState.cloudAuth.lastSyncAt = new Date().toISOString();
         appState.cloudAuth.syncStatus = "online";
         appState.cloudAuth.lastError = "";
-        persistLocal(false);
+        persistLocal(false, false);
         if (showFeedback) showToast(`Đã sao lưu dữ liệu của ${auth.user.email || "tài khoản"} lên Supabase`);
       }
     } catch (err) {
       appState.cloudAuth.syncStatus = "error";
       appState.cloudAuth.lastError = err && err.message ? err.message : "Lỗi đồng bộ Supabase";
-      persistLocal(false);
+      persistLocal(false, false);
       if (showFeedback) showToast("Đồng bộ chưa thành công, kiểm tra chi tiết tại tab Tài khoản");
     } finally {
+      isSyncingNow = false;
       if (syncBtn) syncBtn.classList.remove("spinning");
       renderAll();
     }
@@ -2616,24 +2669,28 @@
       appState.cloudAuth.tokenExpiresAt = Date.now() + (Number(data.expires_in || 3600) - 60) * 1000;
 
       const savedAccountSnap = await loadAccountDataFromLocal(nextKey);
-      if (savedAccountSnap) {
+      if (savedAccountSnap && hasMeaningfulData(savedAccountSnap)) {
         applyAccountSnapshotToState(savedAccountSnap, nextKey);
-      } else if (prevKey === "guest_local") {
+      } else if (prevKey === "guest_local" && hasMeaningfulData(appState)) {
         saveAccountDataToLocal(nextKey, buildAccountDataSnapshot(appState));
       } else {
-        applyAccountSnapshotToState(null, nextKey);
+        appState.vehicles = [];
+        appState.opExpenses = [];
+        appState.updatedAt = new Date(0).toISOString();
       }
 
       appState.cloudAuth.syncStatus = "online";
       appState.cloudAuth.lastError = "";
-      persistLocal(false);
+      persistLocal(false, false);
+      applyTheme();
+      applyDynamicDisplayLayout();
       renderAll();
       showToast(`${mode === "signup" ? "Đăng ký" : "Đăng nhập"} thành công: ${nextUser.email}`);
-      await syncWithSupabase(true);
+      await syncWithSupabase(true, true);
     } catch (err) {
       appState.cloudAuth.syncStatus = "error";
       appState.cloudAuth.lastError = err && err.message ? err.message : "Lỗi đăng nhập Supabase";
-      persistLocal(false);
+      persistLocal(false, false);
       renderAll();
       showToast(appState.cloudAuth.lastError);
     }
@@ -2669,7 +2726,7 @@
 
     const guestSnap = await loadAccountDataFromLocal("guest_local");
     applyAccountSnapshotToState(guestSnap, "guest_local");
-    persistLocal(false);
+    persistLocal(false, false);
     renderAll();
     showToast("Đã đăng xuất và chuyển về dữ liệu cục bộ");
   }
@@ -3334,7 +3391,7 @@
     if (fab) {
       fab.style.display = tabName === "inventory" ? "inline-flex" : "none";
     }
-    persistLocal(false);
+    persistLocal(false, false);
     renderAll();
   }
 
@@ -3962,7 +4019,7 @@
     document.getElementById("btnToggleTheme")?.addEventListener("click", () => {
       appState.theme = appState.theme === "dark" ? "light" : "dark";
       applyTheme();
-      persistLocal(false);
+      persistLocal(false, false);
       renderAccountTab();
     });
 
@@ -3979,7 +4036,7 @@
       } else if (e.target.id === "prefLayoutOverride") {
         appState.displayPref.layoutOverride = e.target.value || "auto";
       }
-      persistLocal(false);
+      persistLocal(false, false);
       applyDynamicDisplayLayout();
       renderAccountTab();
     });
@@ -3991,7 +4048,7 @@
       if (!palId) return;
       appState.accentColor = palId;
       applyTheme();
-      persistLocal(false);
+      persistLocal(false, false);
       renderAccountTab();
       const found = UI_COLOR_PALETTES.find((p) => p.id === palId);
       showToast(`Đã đổi màu giao diện sang ${found ? found.name : palId}`);
@@ -4000,7 +4057,7 @@
     document.getElementById("monthFilterSelect")?.addEventListener("change", (e) => {
       appState.ui.selectedMonth = e.target.value;
       appState.ui.allMonths = false;
-      persistLocal(false);
+      persistLocal(false, false);
       renderInventoryKpis();
       renderVehicleList();
     });
@@ -4011,7 +4068,7 @@
       if (idx >= 0 && idx + 1 < months.length) {
         appState.ui.selectedMonth = months[idx + 1];
         appState.ui.allMonths = false;
-        persistLocal(false);
+        persistLocal(false, false);
         renderMonthSelect();
         renderInventoryKpis();
         renderVehicleList();
@@ -4024,7 +4081,7 @@
       if (idx > 0) {
         appState.ui.selectedMonth = months[idx - 1];
         appState.ui.allMonths = false;
-        persistLocal(false);
+        persistLocal(false, false);
         renderMonthSelect();
         renderInventoryKpis();
         renderVehicleList();
@@ -4033,7 +4090,7 @@
 
     document.getElementById("btnAllMonths")?.addEventListener("click", () => {
       appState.ui.allMonths = !appState.ui.allMonths;
-      persistLocal(false);
+      persistLocal(false, false);
       renderMonthSelect();
       renderInventoryKpis();
       renderVehicleList();
@@ -4041,7 +4098,7 @@
 
     document.getElementById("searchVehicleInput")?.addEventListener("input", (e) => {
       appState.ui.searchQuery = e.target.value;
-      persistLocal(false);
+      persistLocal(false, false);
       renderVehicleList();
     });
 
@@ -4052,7 +4109,7 @@
       document.querySelectorAll("#statusFilterChips [data-filter]").forEach((b) => {
         b.classList.toggle("active", b === btn);
       });
-      persistLocal(false);
+      persistLocal(false, false);
       renderVehicleList();
     });
 
@@ -4301,13 +4358,13 @@
 
     document.getElementById("opMonthFilter")?.addEventListener("change", (e) => {
       appState.ui.opMonth = e.target.value;
-      persistLocal(false);
+      persistLocal(false, false);
       renderOperationsTab();
     });
 
     document.getElementById("opCategoryFilter")?.addEventListener("change", (e) => {
       appState.ui.opCategory = e.target.value;
-      persistLocal(false);
+      persistLocal(false, false);
       renderOperationsTab();
     });
 
@@ -4412,13 +4469,13 @@
     document.getElementById("reportPeriodType")?.addEventListener("change", (e) => {
       appState.ui.reportType = e.target.value;
       appState.ui.reportValue = "";
-      persistLocal(false);
+      persistLocal(false, false);
       renderReportsTab();
     });
 
     document.getElementById("reportPeriodValue")?.addEventListener("change", (e) => {
       appState.ui.reportValue = e.target.value;
-      persistLocal(false);
+      persistLocal(false, false);
       renderReportsTab();
     });
 
@@ -4643,6 +4700,16 @@
 
     if (appState.displayPref && appState.displayPref.autoFullscreenOnOpen !== false) {
       requestDynamicFullscreen(true);
+    }
+
+    if (
+      navigator.onLine &&
+      appState.cloudAuth &&
+      appState.cloudAuth.user &&
+      appState.cloudAuth.user.id &&
+      (appState.cloudAuth.accessToken || appState.cloudAuth.refreshToken)
+    ) {
+      syncWithSupabase(false, true);
     }
   }
 
