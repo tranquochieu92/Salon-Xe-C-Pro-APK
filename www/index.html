@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6d28d9" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>Salon Xe Cũ Pro v2.3.3.9</title>
+<title>Salon Xe Cũ</title>
 <style>
   :root {
     --bg: #f6f7fb;
@@ -1416,6 +1416,7 @@
         <div class="section-title-row">
           <div class="section-title">Báo cáo tài chính &amp; quyết toán</div>
           <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportExcel">Xuất Excel (.xlsx)</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Xuất CSV</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">Sao lưu JSON</button>
           </div>
@@ -1521,7 +1522,22 @@
         </div>
 
         <div class="card">
-          <div class="section-title" style="margin-bottom:10px;">Dữ liệu &amp; Sao lưu</div>
+          <div class="section-title" style="margin-bottom:6px;">Lưu trữ nội bộ &amp; File Excel (Xe cũ)</div>
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:10px;">
+            Tạo tệp lưu trữ nội bộ cho <strong>Salon Xe Cũ</strong>, xuất file Excel dữ liệu xe cũ (.xlsx) và nhập dữ liệu xe cũ từ file Excel (.xlsx / .csv).
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <button type="button" class="btn btn-outline-primary btn-sm" id="btnCreateLocalArchive">Tạo file lưu trữ nội bộ</button>
+            <label class="btn btn-outline-primary btn-sm" style="cursor:pointer;">
+              Mở file lưu trữ nội bộ
+              <input type="file" id="inputOpenLocalArchive" accept=".json,.sxclocal,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportExcelData">Tạo file Excel dữ liệu (.xlsx)</button>
+            <label class="btn btn-success btn-sm" style="cursor:pointer;">
+              Nhập dữ liệu từ Excel (.xlsx)
+              <input type="file" id="inputImportExcelFile" accept=".xlsx,.xls,.csv" style="display:none;" />
+            </label>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
               Nhập JSON khôi phục
@@ -1529,13 +1545,14 @@
             </label>
             <button type="button" class="btn btn-danger btn-sm" id="btnResetLocalData">Xóa dữ liệu máy hiện tại</button>
           </div>
+          <div id="excelStorageStatusBox" style="margin-top:8px;font-size:11.5px;color:var(--text-2);"></div>
         </div>
 
         <div class="card" id="appInfoCard" style="margin-bottom:0;">
           <div class="section-title" style="margin-bottom:8px;">Thông tin phần mềm</div>
           <div class="calc-line"><span>Tên app:</span><strong>Salon Xe Cũ</strong></div>
           <div class="calc-line"><span>Tác giả:</span><strong>Hiếu Will</strong></div>
-          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.9</strong></div>
+          <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.7</strong></div>
         </div>
       </section>
     </div>
@@ -1810,7 +1827,7 @@
   const STORE_NAME = "app_state_store";
   const LOCAL_BACKUP_KEY = "salon_xe_cu_pro_state_v1";
   const ACCOUNT_VAULT_PREFIX = "salon_xe_cu_acc_";
-  const APP_FILE_SOURCE_NAME = "Salon Xe Cũ Pro v2_3_3_9.html";
+  const APP_FILE_SOURCE_NAME = "Salon Xe Cũ v2.3.3.7.html";
   const DEFAULT_SUPABASE_URL = "https://dlskrrzpuugwdwlgczgv.supabase.co";
   const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_JyQU6Ia6Z9V0o6IX-OIhPg_aqdBISb8";
   const SUPABASE_TABLE = "user_backups";
@@ -1961,7 +1978,7 @@
         return "v" + m[1].replace(/_/g, ".");
       }
     }
-    return "v2.3.3.9";
+    return "v2.3.3.7";
   }
   let currentDetectedDisplayMode = "portrait";
   let fullscreenRetryArmed = true;
@@ -3920,6 +3937,600 @@
     renderAll();
   }
 
+
+  /* Local Storage Archive File & Excel (.xlsx / .csv) Import/Export for Salon Xe Cũ */
+  function createLocalStorageArchiveFile() {
+    const payload = {
+      appName: "Salon Xe Cũ",
+      storageType: "local_archive",
+      exportedAt: new Date().toISOString(),
+      updatedAt: appState.updatedAt || new Date().toISOString(),
+      account: appState.cloudAuth && appState.cloudAuth.user ? {
+        id: appState.cloudAuth.user.id || "",
+        email: appState.cloudAuth.user.email || ""
+      } : { mode: "local" },
+      salon: appState.salon,
+      opCategories: appState.opCategories || DEFAULT_OP_CATEGORIES,
+      vehicles: appState.vehicles || [],
+      opExpenses: appState.opExpenses || []
+    };
+    const stamp = todayDDMMYYYY().replace(/\//g, "-");
+    downloadFile(`Salon_Xe_Cu_Luu_Tru_Noi_Bo_${stamp}.json`, JSON.stringify(payload, null, 2), "application/json");
+    const box = document.getElementById("excelStorageStatusBox");
+    if (box) {
+      box.textContent = `Đã tạo tệp lưu trữ nội bộ (${appState.vehicles.length} xe, ${appState.opExpenses.length} chi phí vận hành) lúc ${new Date().toLocaleTimeString("vi-VN")}.`;
+    }
+    showToast("Đã tạo file lưu trữ nội bộ Salon Xe Cũ");
+  }
+
+  function applyImportedSnapshotData(parsed, sourceLabel = "tệp") {
+    const keepAuth = appState.cloudAuth;
+    const keepTheme = appState.theme;
+    const keepAccent = appState.accentColor;
+    const keepDisplayPref = appState.displayPref;
+    appState = mergeState(parsed);
+    appState.cloudAuth = keepAuth;
+    appState.theme = keepTheme;
+    appState.accentColor = keepAccent;
+    appState.displayPref = keepDisplayPref;
+    if (!appState.salon.name) appState.salon.name = "Salon Xe Cũ";
+    applyTheme();
+    persistLocal(true);
+    renderAll();
+    const box = document.getElementById("excelStorageStatusBox");
+    if (box) {
+      box.textContent = `Đã khôi phục từ ${sourceLabel}: ${appState.vehicles.length} xe, ${appState.opExpenses.length} chi phí vận hành.`;
+    }
+    showToast(`Đã nạp dữ liệu từ ${sourceLabel}`);
+  }
+
+  // Minimal pure-JS XLSX (ZIP + OOXML) generator so .xlsx works 100% offline without external CDN
+  function crc32Table() {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  }
+  const CRC_TABLE = crc32Table();
+  function crc32Bytes(bytes) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function buildZipBlob(entries) {
+    // entries: [{ name: string, data: Uint8Array }]
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const ent of entries) {
+      const nameBytes = enc.encode(ent.name);
+      const dataBytes = ent.data instanceof Uint8Array ? ent.data : enc.encode(String(ent.data || ""));
+      const crc = crc32Bytes(dataBytes);
+      const size = dataBytes.length;
+
+      // Local file header (30 bytes + name)
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true); // UTF-8 flag
+      lv.setUint16(8, 0, true); // store (method 0)
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0x21, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+
+      localParts.push(lh, dataBytes);
+
+      // Central directory header (46 bytes + name)
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0x21, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+
+      centralParts.push(ch);
+      offset += lh.length + dataBytes.length;
+    }
+
+    const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+  }
+
+  function xmlEscape(v) {
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function colToLetter(colIdx) {
+    let n = colIdx + 1;
+    let s = "";
+    while (n > 0) {
+      const rem = (n - 1) % 26;
+      s = String.fromCharCode(65 + rem) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function buildSheetXml(rows) {
+    const rowXml = rows.map((r, rIdx) => {
+      const cells = r.map((val, cIdx) => {
+        const ref = `${colToLetter(cIdx)}${rIdx + 1}`;
+        if (typeof val === "number" && Number.isFinite(val)) {
+          return `<c r="${ref}"><v>${val}</v></c>`;
+        }
+        return `<c r="${ref}" t="inlineStr"><is><t>${xmlEscape(val)}</t></is></c>`;
+      }).join("");
+      return `<row r="${rIdx + 1}">${cells}</row>`;
+    }).join("");
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetData>${rowXml}</sheetData>
+</worksheet>`;
+  }
+
+  function buildXlsxBlobFromSheets(sheets) {
+    // sheets: [{ name: string, rows: Array<Array<string|number>> }]
+    const safeSheets = sheets.map((sh, i) => ({
+      id: i + 1,
+      name: String(sh.name || `Sheet${i + 1}`).replace(/[\/?*[\]:]/g, " ").slice(0, 31) || `Sheet${i + 1}`,
+      rows: Array.isArray(sh.rows) ? sh.rows : []
+    }));
+
+    const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-package.styles+xml"/>
+  ${safeSheets.map((s) => `<Override PartName="/xl/worksheets/sheet${s.id}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}
+</Types>`;
+
+    const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+    const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${safeSheets.map((s) => `<sheet name="${xmlEscape(s.name)}" sheetId="${s.id}" r:id="rId${s.id}"/>`).join("")}
+  </sheets>
+</workbook>`;
+
+    const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${safeSheets.map((s) => `<Relationship Id="rId${s.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${s.id}.xml"/>`).join("")}
+  <Relationship Id="rId${safeSheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+    const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts>
+  <fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>
+  <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>
+</styleSheet>`;
+
+    const zipEntries = [
+      { name: "[Content_Types].xml", data: contentTypesXml },
+      { name: "_rels/.rels", data: relsXml },
+      { name: "xl/workbook.xml", data: workbookXml },
+      { name: "xl/_rels/workbook.xml.rels", data: workbookRelsXml },
+      { name: "xl/styles.xml", data: stylesXml }
+    ];
+    safeSheets.forEach((s) => {
+      zipEntries.push({ name: `xl/worksheets/sheet${s.id}.xml`, data: buildSheetXml(s.rows) });
+    });
+    return buildZipBlob(zipEntries);
+  }
+
+  function getVehicleExcelRows() {
+    const headers = [
+      "Tên xe",
+      "Phiên bản",
+      "Năm SX",
+      "Biển số",
+      "Màu sắc",
+      "Số khung (VIN)",
+      "Số máy",
+      "Ngày nhập",
+      "Giá mua vào",
+      "Chi phí xe",
+      "Trạng thái",
+      "Ngày bán",
+      "Giá bán",
+      "Đã thanh toán",
+      "Lãi của mình",
+      "Thu về tổng",
+      "Chủ xe cũ",
+      "SĐT chủ cũ",
+      "Khách mua",
+      "SĐT khách mua",
+      "Chung vốn",
+      "Đối tác chung vốn",
+      "Vốn góp của mình",
+      "Vốn góp đối tác",
+      "Ghi chú"
+    ];
+    const dataRows = (appState.vehicles || []).map((v) => {
+      const st = computeVehicleSettlement(v);
+      const paid = getVehiclePaymentsTotal(v);
+      return [
+        v.name || "",
+        v.variant || "",
+        v.year ? Number(v.year) || v.year : "",
+        v.plate || "",
+        v.color || "",
+        v.vin || "",
+        v.engineNo || "",
+        v.importDate || "",
+        parseMoney(v.buyPrice),
+        Math.round(st.totalExp),
+        v.status === "sold" ? "Đã bán" : "Đang bán",
+        v.sellDate || "",
+        Math.round(st.sellPrice),
+        Math.round(paid),
+        Math.round(st.myProfit),
+        Math.round(st.myTotalReturn),
+        v.sellerName || "",
+        v.sellerPhone || "",
+        v.buyerName || "",
+        v.buyerPhone || "",
+        v.isJv ? "Có" : "Không",
+        v.jv && v.jv.partnerName ? v.jv.partnerName : "",
+        Math.round(st.myCapital),
+        Math.round(st.partnerCapital),
+        v.note || ""
+      ];
+    });
+    return [headers, ...dataRows];
+  }
+
+  function getOpExpenseExcelRows() {
+    const headers = ["Ngày chi", "Hạng mục", "Số tiền", "Nội dung"];
+    const rows = (appState.opExpenses || []).map((e) => [
+      e.date || "",
+      e.category || "Khác",
+      parseMoney(e.amount),
+      e.note || ""
+    ]);
+    return [headers, ...rows];
+  }
+
+  function exportExcelData() {
+    const blob = buildXlsxBlobFromSheets([
+      { name: "Danh sach xe cu", rows: getVehicleExcelRows() },
+      { name: "Chi phi van hanh", rows: getOpExpenseExcelRows() }
+    ]);
+    const stamp = todayDDMMYYYY().replace(/\//g, "-");
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Salon_Xe_Cu_Du_Lieu_${stamp}.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    const box = document.getElementById("excelStorageStatusBox");
+    if (box) {
+      box.textContent = `Đã tạo file Excel dữ liệu (${appState.vehicles.length} xe cũ) lúc ${new Date().toLocaleTimeString("vi-VN")}.`;
+    }
+    showToast("Đã xuất file Excel dữ liệu (.xlsx)");
+  }
+
+  // Parse .xlsx ZIP (stored or deflate via DecompressionStream) or .csv
+  function findZipEntries(uint8) {
+    // Scan End of Central Directory from end
+    let eocdOffset = -1;
+    for (let i = uint8.length - 22; i >= Math.max(0, uint8.length - 65557); i--) {
+      if (uint8[i] === 0x50 && uint8[i + 1] === 0x4b && uint8[i + 2] === 0x05 && uint8[i + 3] === 0x06) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset < 0) throw new Error("Không phải file ZIP/XLSX hợp lệ");
+    const view = new DataView(uint8.buffer, uint8.byteOffset, uint8.byteLength);
+    const totalEntries = view.getUint16(eocdOffset + 10, true);
+    const cdOffset = view.getUint32(eocdOffset + 16, true);
+    const dec = new TextDecoder();
+    const files = {};
+    let ptr = cdOffset;
+
+    for (let i = 0; i < totalEntries; i++) {
+      if (uint8[ptr] !== 0x50 || uint8[ptr + 1] !== 0x4b || uint8[ptr + 2] !== 0x01 || uint8[ptr + 3] !== 0x02) break;
+      const method = view.getUint16(ptr + 10, true);
+      const compSize = view.getUint32(ptr + 20, true);
+      const nameLen = view.getUint16(ptr + 28, true);
+      const extraLen = view.getUint16(ptr + 30, true);
+      const commentLen = view.getUint16(ptr + 32, true);
+      const localHeaderOffset = view.getUint32(ptr + 42, true);
+      const name = dec.decode(uint8.subarray(ptr + 46, ptr + 46 + nameLen));
+
+      const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
+      const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
+      const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+      const compBytes = uint8.subarray(dataStart, dataStart + compSize);
+
+      files[name] = { method, compBytes };
+      ptr += 46 + nameLen + extraLen + commentLen;
+    }
+    return files;
+  }
+
+  async function extractZipEntryText(entry) {
+    if (!entry) return "";
+    if (entry.method === 0) {
+      return new TextDecoder().decode(entry.compBytes);
+    }
+    if (entry.method === 8 && typeof DecompressionStream !== "undefined") {
+      const ds = new DecompressionStream("deflate-raw");
+      const writer = ds.writable.getWriter();
+      writer.write(entry.compBytes);
+      writer.close();
+      const resp = new Response(ds.readable);
+      const buf = await resp.arrayBuffer();
+      return new TextDecoder().decode(buf);
+    }
+    throw new Error("Không hỗ trợ nén file XLSX trên trình duyệt này");
+  }
+
+  function cellRefToColRow(ref) {
+    const m = String(ref || "").match(/^([A-Z]+)(\d+)$/i);
+    if (!m) return { col: 0, row: 0 };
+    const letters = m[1].toUpperCase();
+    let col = 0;
+    for (let i = 0; i < letters.length; i++) {
+      col = col * 26 + (letters.charCodeAt(i) - 64);
+    }
+    return { col: Math.max(0, col - 1), row: Math.max(0, parseInt(m[2], 10) - 1) };
+  }
+
+  function parseXlsxXmlToRows(sheetXmlText, sharedStrings) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(sheetXmlText, "application/xml");
+    const rowNodes = Array.from(doc.getElementsByTagNameNS("*", "row"));
+    const rows = [];
+
+    rowNodes.forEach((rNode, idx) => {
+      const rIdxAttr = parseInt(rNode.getAttribute("r") || "", 10);
+      const rIdx = Number.isFinite(rIdxAttr) && rIdxAttr > 0 ? rIdxAttr - 1 : idx;
+      if (!rows[rIdx]) rows[rIdx] = [];
+      const cells = Array.from(rNode.getElementsByTagNameNS("*", "c"));
+      cells.forEach((cNode, cFallback) => {
+        const refAttr = cNode.getAttribute("r");
+        const cIdx = refAttr ? cellRefToColRow(refAttr).col : cFallback;
+        const tAttr = cNode.getAttribute("t") || "";
+        let val = "";
+        if (tAttr === "inlineStr") {
+          const tEl = cNode.getElementsByTagNameNS("*", "t")[0];
+          val = tEl ? (tEl.textContent || "") : "";
+        } else {
+          const vEl = cNode.getElementsByTagNameNS("*", "v")[0];
+          const rawV = vEl ? (vEl.textContent || "") : "";
+          if (tAttr === "s") {
+            val = sharedStrings[parseInt(rawV, 10)] || "";
+          } else if (tAttr === "b") {
+            val = rawV === "1" ? "Có" : "Không";
+          } else {
+            val = rawV;
+          }
+        }
+        rows[rIdx][cIdx] = val;
+      });
+    });
+
+    return rows.filter((r) => Array.isArray(r) && r.some((cell) => String(cell || "").trim() !== ""));
+  }
+
+  async function parseXlsxFileToRows(file) {
+    const buf = await file.arrayBuffer();
+    const entries = findZipEntries(new Uint8Array(buf));
+    const sharedStrings = [];
+    if (entries["xl/sharedStrings.xml"]) {
+      const ssXml = await extractZipEntryText(entries["xl/sharedStrings.xml"]);
+      const ssDoc = new DOMParser().parseFromString(ssXml, "application/xml");
+      Array.from(ssDoc.getElementsByTagNameNS("*", "si")).forEach((si) => {
+        const texts = Array.from(si.getElementsByTagNameNS("*", "t")).map((t) => t.textContent || "");
+        sharedStrings.push(texts.join(""));
+      });
+    }
+    const sheetKey = Object.keys(entries).find((k) => /^xl\/worksheets\/sheet1?\.xml$/i.test(k))
+      || Object.keys(entries).find((k) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
+    if (!sheetKey) throw new Error("Không tìm thấy sheet dữ liệu trong file Excel");
+    const sheetXml = await extractZipEntryText(entries[sheetKey]);
+    return parseXlsxXmlToRows(sheetXml, sharedStrings);
+  }
+
+  function parseCsvTextToRows(csvText) {
+    const clean = String(csvText || "").replace(/^﻿/, "");
+    const lines = clean.split(/\r?\n/).filter((l) => l.trim() !== "");
+    return lines.map((line) => {
+      const cells = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if ((ch === "," || ch === ";") && !inQuotes) {
+          cells.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cells.push(cur.trim());
+      return cells;
+    });
+  }
+
+  function mapRowsToVehicles(rows) {
+    if (!Array.isArray(rows) || rows.length < 2) return [];
+    const headers = rows[0].map((h) => String(h || "").trim().toLowerCase());
+    const findCol = (candidates, fallbackIdx) => {
+      for (const cand of candidates) {
+        const idx = headers.findIndex((h) => h.includes(cand));
+        if (idx >= 0) return idx;
+      }
+      return fallbackIdx;
+    };
+
+    const idxName = findCol(["tên xe", "ten xe", "xe"], 0);
+    const idxVariant = findCol(["phiên bản", "phien ban", "đời", "doi"], 1);
+    const idxYear = findCol(["năm", "nam sx", "năm sx"], 2);
+    const idxPlate = findCol(["biển số", "bien so"], 3);
+    const idxColor = findCol(["màu", "mau sac"], 4);
+    const idxVin = findCol(["số khung", "so khung", "vin"], 5);
+    const idxEngine = findCol(["số máy", "so may"], 6);
+    const idxImportDate = findCol(["ngày nhập", "ngay nhap"], 7);
+    const idxBuyPrice = findCol(["giá mua", "gia mua", "vốn mua"], 8);
+    const idxStatus = findCol(["trạng thái", "trang thai"], 10);
+    const idxSellDate = findCol(["ngày bán", "ngay ban"], 11);
+    const idxSellPrice = findCol(["giá bán", "gia ban"], 12);
+    const idxSellerName = findCol(["chủ xe cũ", "chu xe cu", "người bán"], 16);
+    const idxSellerPhone = findCol(["sđt chủ cũ", "sdt chu cu"], 17);
+    const idxBuyerName = findCol(["khách mua", "khach mua", "người mua"], 18);
+    const idxBuyerPhone = findCol(["sđt khách", "sdt khach"], 19);
+    const idxJv = findCol(["chung vốn", "chung von"], 20);
+    const idxJvPartner = findCol(["đối tác", "doi tac"], 21);
+    const idxMyCap = findCol(["vốn góp của mình", "von gop cua minh", "vốn mình"], 22);
+    const idxPartnerCap = findCol(["vốn góp đối tác", "von gop doi tac", "vốn đối tác"], 23);
+    const idxNote = findCol(["ghi chú", "ghi chu"], 24);
+
+    const imported = [];
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r || !r.length) continue;
+      const name = String(r[idxName] || "").trim();
+      const plate = String(r[idxPlate] || "").trim().toUpperCase();
+      if (!name && !plate) continue;
+
+      const buyPrice = parseMoney(r[idxBuyPrice]);
+      const statusRaw = String(r[idxStatus] || "").toLowerCase();
+      const sellPrice = parseMoney(r[idxSellPrice]);
+      const isSold = statusRaw.includes("đã bán") || statusRaw.includes("da ban") || statusRaw === "sold" || sellPrice > 0;
+      const jvRaw = String(r[idxJv] || "").toLowerCase();
+      const isJv = jvRaw === "có" || jvRaw === "co" || jvRaw === "true" || jvRaw === "yes" || Boolean(String(r[idxJvPartner] || "").trim());
+      const myCapital = isJv ? (parseMoney(r[idxMyCap]) || buyPrice) : buyPrice;
+      const partnerCapital = isJv ? parseMoney(r[idxPartnerCap]) : 0;
+      const importDate = String(r[idxImportDate] || "").trim() || todayDDMMYYYY();
+
+      imported.push({
+        id: uid("car"),
+        name: name || plate || "Xe nhập Excel",
+        variant: String(r[idxVariant] || "").trim(),
+        year: String(r[idxYear] || "").trim(),
+        plate,
+        color: String(r[idxColor] || "").trim(),
+        vin: String(r[idxVin] || "").trim(),
+        engineNo: String(r[idxEngine] || "").trim(),
+        importDate,
+        buyPrice,
+        isJv,
+        jv: isJv ? {
+          partnerName: String(r[idxJvPartner] || "").trim(),
+          myCapital,
+          partnerCapital,
+          profitMode: "capital",
+          myProfitPct: 50
+        } : null,
+        note: String(r[idxNote] || "").trim(),
+        sellerName: String(r[idxSellerName] || "").trim(),
+        sellerPhone: String(r[idxSellerPhone] || "").trim(),
+        photos: [],
+        sellerIdPhotos: [],
+        expenses: [],
+        payments: [],
+        buyerIdPhotos: [],
+        status: isSold ? "sold" : "selling",
+        sellDate: isSold ? (String(r[idxSellDate] || "").trim() || importDate) : "",
+        sellPrice: isSold ? sellPrice : 0,
+        buyerName: String(r[idxBuyerName] || "").trim(),
+        buyerPhone: String(r[idxBuyerPhone] || "").trim(),
+        buyerNote: "",
+        handedOver: false
+      });
+    }
+    return imported;
+  }
+
+  async function handleImportExcelFile(file) {
+    if (!file) return;
+    const lowerName = (file.name || "").toLowerCase();
+    let rows = [];
+    if (lowerName.endsWith(".csv")) {
+      const txt = await file.text();
+      rows = parseCsvTextToRows(txt);
+    } else {
+      rows = await parseXlsxFileToRows(file);
+    }
+    const newVehicles = mapRowsToVehicles(rows);
+    if (!newVehicles.length) {
+      showToast("Không tìm thấy dòng dữ liệu xe cũ hợp lệ trong file Excel");
+      return;
+    }
+    appState.vehicles = [...newVehicles, ...(appState.vehicles || [])];
+    persistLocal(true);
+    renderAll();
+    const box = document.getElementById("excelStorageStatusBox");
+    if (box) {
+      box.textContent = `Đã nhập ${newVehicles.length} xe cũ từ file "${file.name}".`;
+    }
+    showToast(`Đã nhập ${newVehicles.length} xe cũ từ Excel`);
+  }
+
   /* Export CSV / JSON */
   function downloadFile(filename, content, mimeType) {
     const blob = new Blob([content], { type: mimeType });
@@ -4479,6 +5090,32 @@
       renderReportsTab();
     });
 
+    document.getElementById("btnExportExcel")?.addEventListener("click", exportExcelData);
+    document.getElementById("btnExportExcelData")?.addEventListener("click", exportExcelData);
+    document.getElementById("btnCreateLocalArchive")?.addEventListener("click", createLocalStorageArchiveFile);
+    document.getElementById("inputOpenLocalArchive")?.addEventListener("change", async (e) => {
+      await ensureAutoFullscreenOnInteraction();
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        applyImportedSnapshotData(parsed, file.name);
+      } catch (_) {
+        showToast("Tệp lưu trữ nội bộ không hợp lệ");
+      }
+      e.target.value = "";
+    });
+    document.getElementById("inputImportExcelFile")?.addEventListener("change", async (e) => {
+      await ensureAutoFullscreenOnInteraction();
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        await handleImportExcelFile(file);
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Không đọc được file Excel");
+      }
+      e.target.value = "";
+    });
     document.getElementById("btnExportCsv")?.addEventListener("click", exportCsv);
     document.getElementById("btnExportJson")?.addEventListener("click", exportJson);
 
