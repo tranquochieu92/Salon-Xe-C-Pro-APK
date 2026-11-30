@@ -1318,7 +1318,7 @@
       <div class="brand-box">
         <div class="brand-logo" id="headerBrandLogo">SX</div>
         <div class="brand-meta">
-          <div class="brand-title" id="headerSalonName">Salon Xe Cũ Pro</div>
+          <div class="brand-title" id="headerSalonName">Salon Xe Cũ</div>
           <div class="brand-sub" id="headerSalonSub">Quản lý mua bán ô tô &amp; xe máy</div>
         </div>
       </div>
@@ -1477,7 +1477,7 @@
               </div>
               <div class="form-group" style="margin-bottom:6px;">
                 <label class="form-label">Supabase Anon Public Key</label>
-                <input type="text" id="inputSupabaseAnonKey" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+                <input type="text" id="inputSupabaseAnonKey" class="form-control" placeholder="sb_publishable_..." />
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btnSaveSupabaseConfig">Lưu cấu hình máy chủ</button>
             </div>
@@ -1533,7 +1533,7 @@
 
         <div class="card" id="appInfoCard" style="margin-bottom:0;">
           <div class="section-title" style="margin-bottom:8px;">Thông tin phần mềm</div>
-          <div class="calc-line"><span>Tên app:</span><strong>Salon Xe Cũ Pro</strong></div>
+          <div class="calc-line"><span>Tên app:</span><strong>Salon Xe Cũ</strong></div>
           <div class="calc-line"><span>Tác giả:</span><strong>Hiếu Will</strong></div>
           <div class="calc-line"><span>Phiên bản:</span><strong id="appVersionDisplay">v2.3.3.7</strong></div>
         </div>
@@ -1811,8 +1811,8 @@
   const LOCAL_BACKUP_KEY = "salon_xe_cu_pro_state_v1";
   const ACCOUNT_VAULT_PREFIX = "salon_xe_cu_acc_";
   const APP_FILE_SOURCE_NAME = "Salon Xe Cũ Pro v2_3_3_7.html";
-  const DEFAULT_SUPABASE_URL = ""; // Điền Supabase Project URL mặc định tại đây nếu muốn cố định sẵn
-  const DEFAULT_SUPABASE_ANON_KEY = ""; // Điền Supabase Anon Public Key mặc định tại đây nếu muốn cố định sẵn
+  const DEFAULT_SUPABASE_URL = "https://dlskrrzpuugwdwlgczgv.supabase.co";
+  const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_JyQU6Ia6Z9V0o6IX-OIhPg_aqdBISb8";
   const SUPABASE_TABLE = "user_backups";
 
   const DEFAULT_OP_CATEGORIES = [
@@ -1906,7 +1906,7 @@
         layoutOverride: "auto"
       },
       salon: {
-        name: "Salon Xe Cũ Pro",
+        name: "Salon Xe Cũ",
         phone: "",
         address: "",
         logo: ""
@@ -2733,7 +2733,7 @@
     const nameEl = document.getElementById("headerSalonName");
     const accBtn = document.getElementById("btnHeaderAccount");
 
-    if (nameEl) nameEl.textContent = appState.salon.name || "Salon Xe Cũ Pro";
+    if (nameEl) nameEl.textContent = appState.salon.name || "Salon Xe Cũ";
     if (logoBox) {
       if (appState.salon.logo) {
         logoBox.innerHTML = `<img src="${appState.salon.logo}" alt="Logo" />`;
@@ -4427,7 +4427,7 @@
 
     /* Account & Settings Events */
     document.getElementById("btnSaveSalonInfo")?.addEventListener("click", async () => {
-      appState.salon.name = (document.getElementById("inputSalonName")?.value || "").trim() || "Salon Xe Cũ Pro";
+      appState.salon.name = (document.getElementById("inputSalonName")?.value || "").trim() || "Salon Xe Cũ";
       appState.salon.phone = (document.getElementById("inputSalonPhone")?.value || "").trim();
       appState.salon.address = (document.getElementById("inputSalonAddress")?.value || "").trim();
       const logoFile = document.getElementById("inputSalonLogoFile")?.files?.[0];
