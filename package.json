@@ -1,17 +1,19 @@
 {
   "name": "salon-xe-cu",
-  "version": "2.3.37",
+  "version": "2.3.38",
   "description": "Salon Xe Cu Android application built with Capacitor",
   "main": "www/index.html",
   "scripts": {
     "cap:sync": "npx cap sync android",
-    "cap:open": "npx cap open android"
+    "cap:open": "npx cap open android",
+    "assets:generate": "npx capacitor-assets generate --android"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^6.1.2"
   }
 }
