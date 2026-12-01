@@ -1232,7 +1232,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     transform: translateZ(0);
-    will-change: height, max-height;
+    will-change: auto;
   }
 
   [data-display-mode="external"] .modal-sheet {
@@ -1552,20 +1552,18 @@
 
   .view-panel {
     display: none;
-    opacity: 0;
-    transform: translateY(14px) scale(0.992);
-    transition: opacity var(--tab-transition-duration) var(--ease-gentle-tab),
-                transform calc(var(--tab-transition-duration) + 40ms) var(--ease-gentle-tab);
-    will-change: opacity, transform;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
   .view-panel.active {
     display: block;
+    opacity: 1;
   }
 
   .view-panel.motion-enter {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 
   .btn,
@@ -1712,8 +1710,8 @@
   }
 
   .modal-backdrop {
-    opacity: 0;
-    transition: opacity 200ms ease;
+    opacity: 1;
+    transition: none;
   }
 
   .modal-backdrop.open {
@@ -1721,12 +1719,12 @@
   }
 
   .modal-sheet {
-    transform: translateY(18px) scale(0.985);
-    transition: transform 260ms var(--ease-spring);
+    transform: translate3d(0, 0, 0);
+    transition: none;
   }
 
   .modal-backdrop.open .modal-sheet {
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 
   .toast-item {
@@ -1747,80 +1745,64 @@
       transition-duration: 0.01ms !important;
     }
   }
-  /* === Salon Xe Cu v2.3.4.4 Floating Card Scale-Fade Page Transitions === */
+
+  /* === Salon Xe Cu Drawer Horizontal Slide Motion === */
   :root {
-    --float-card-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --float-card-duration: 310ms;
+    --drawer-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --drawer-duration: 300ms;
   }
 
-  @keyframes floatingCardPageIn {
+  @keyframes drawerSlideInFromRight {
     0% {
-      opacity: 0;
-      transform: translateY(12px) scale(0.968);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    65% {
       opacity: 1;
+      transform: translate3d(18px, 0, 0);
     }
     100% {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
   }
 
-  @keyframes floatingDetailPaneIn {
+  @keyframes drawerSlideInFromLeft {
     0% {
-      opacity: 0;
-      transform: translateY(10px) scale(0.972);
+      opacity: 1;
+      transform: translate3d(-18px, 0, 0);
     }
     100% {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
   }
 
-  @keyframes floatingModalSheetIn {
-    0% {
-      opacity: 0;
-      transform: translateY(16px) scale(0.965);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+  .view-panel.drawer-enter-right {
+    animation: drawerSlideInFromRight 220ms var(--drawer-ease) forwards;
   }
 
-  .view-panel.active.floating-card-enter {
-    animation: floatingCardPageIn var(--float-card-duration) var(--float-card-ease) both;
+  .view-panel.drawer-enter-left {
+    animation: drawerSlideInFromLeft 220ms var(--drawer-ease) forwards;
   }
 
-  .detail-tab-pane-floating {
-    transform-origin: 50% 18%;
-    will-change: opacity, transform;
-    animation: floatingDetailPaneIn 265ms var(--float-card-ease) both;
+  #detailTabContent.drawer-pane-right {
+    animation: drawerSlideInFromRight 200ms var(--drawer-ease) forwards;
   }
 
-  .modal-backdrop.open .modal-sheet.floating-sheet-enter {
-    transform-origin: 50% 25%;
-    will-change: opacity, transform;
-    animation: floatingModalSheetIn var(--float-card-duration) var(--float-card-ease) both;
+  #detailTabContent.drawer-pane-left {
+    animation: drawerSlideInFromLeft 200ms var(--drawer-ease) forwards;
   }
 
-  .lightbox-backdrop.open .lightbox-img-wrap img {
-    animation: floatingModalSheetIn 260ms var(--float-card-ease) both;
+  .modal-backdrop.open .modal-sheet {
+    animation: drawerSlideInFromRight 200ms var(--drawer-ease) forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .view-panel.active.floating-card-enter,
-    .detail-tab-pane-floating,
-    .modal-backdrop.open .modal-sheet.floating-sheet-enter,
-    .lightbox-backdrop.open .lightbox-img-wrap img {
+    .view-panel.drawer-enter-right,
+    .view-panel.drawer-enter-left,
+    #detailTabContent.drawer-pane-right,
+    #detailTabContent.drawer-pane-left,
+    .modal-backdrop.open .modal-sheet {
       animation: none !important;
-      transform: none !important;
-      opacity: 1 !important;
     }
   }
-
 
   </style>
 </head>
@@ -4072,10 +4054,7 @@
     document.getElementById("cfPhone").value = c ? (c.phone || "") : "";
     document.getElementById("cfAddress").value = c ? (c.address || "") : "";
     document.getElementById("cfNote").value = c ? (c.note || "") : "";
-    if (modal) {
-      modal.classList.add("open");
-      if (typeof triggerFloatingSheetMotion === "function") triggerFloatingSheetMotion(modal);
-    }
+    if (modal) modal.classList.add("open");
   }
 
   function closeCustomerModal() {
@@ -4329,11 +4308,7 @@
     updateJvFormVisibilityAndPreview();
     renderFormPhotoPreviews();
     setFormStep(1);
-    const vfModal = document.getElementById("vehicleFormModal");
-    if (vfModal) {
-      vfModal.classList.add("open");
-      if (typeof triggerFloatingSheetMotion === "function") triggerFloatingSheetMotion(vfModal);
-    }
+    document.getElementById("vehicleFormModal").classList.add("open");
     syncVisualViewportVars();
   }
 
@@ -4425,13 +4400,7 @@
       b.classList.toggle("active", b.getAttribute("data-dtab") === "overview");
     });
     renderVehicleDetail(vehicleId);
-    const modalEl = document.getElementById("vehicleDetailModal");
-    if (modalEl) {
-      modalEl.classList.add("open");
-      if (typeof triggerFloatingSheetMotion === "function") {
-        triggerFloatingSheetMotion(modalEl);
-      }
-    }
+    document.getElementById("vehicleDetailModal").classList.add("open");
     syncVisualViewportVars();
   }
 
@@ -4451,9 +4420,6 @@
 
     const content = document.getElementById("detailTabContent");
     if (!content) return;
-    if (typeof triggerDetailPaneMotion === "function") {
-      triggerDetailPaneMotion(content);
-    }
 
     if (activeDetailTab === "overview") {
       const photos = Array.isArray(v.photos) ? v.photos : [];
@@ -4751,11 +4717,7 @@
     draftOpExpPhotos = item && Array.isArray(item.photos) ? [...item.photos] : [];
     renderOpExpPhotoPreviews();
     closeExpCategoryMenu();
-    const opModal = document.getElementById("opExpenseModal");
-    if (opModal) {
-      opModal.classList.add("open");
-      if (typeof triggerFloatingSheetMotion === "function") triggerFloatingSheetMotion(opModal);
-    }
+    document.getElementById("opExpenseModal").classList.add("open");
     syncVisualViewportVars();
   }
 
@@ -6606,39 +6568,63 @@
         });
       }
 
-      window.triggerFloatingSheetMotion = function(modalEl) {
-        if (!modalEl) return;
-        const sheet = modalEl.querySelector(".modal-sheet");
-        if (!sheet) return;
-        sheet.classList.remove("floating-sheet-enter");
-        void sheet.offsetWidth;
-        sheet.classList.add("floating-sheet-enter");
-      };
-
-      window.triggerDetailPaneMotion = function(paneEl) {
-        if (!paneEl) return;
-        paneEl.classList.remove("detail-tab-pane-floating");
-        void paneEl.offsetWidth;
-        paneEl.classList.add("detail-tab-pane-floating");
-      };
-
-      const origAnimatePanelTransition = window.animatePanelTransition;
-      window.animatePanelTransition = function(panelEl) {
-        if (typeof origAnimatePanelTransition === "function") {
-          origAnimatePanelTransition(panelEl);
-        }
-        if (panelEl) {
-          panelEl.classList.remove("floating-card-enter");
-          void panelEl.offsetWidth;
-          panelEl.classList.add("floating-card-enter");
-        }
-      };
-
       document.addEventListener("DOMContentLoaded", () => {
         const activePanel = document.querySelector(".view-panel.active");
         if (activePanel) window.animatePanelTransition(activePanel);
         window.animateVehicleCardsEntrance();
       });
+
+      (function attachDrawerHorizontalMotion() {
+        const MAIN_TAB_ORDER = ["inventory", "operations", "customers", "reports", "account"];
+        const DETAIL_TAB_ORDER = ["overview", "expenses", "sale"];
+
+        let currentMainTabIndex = 0;
+        let currentDetailTabIndex = 0;
+
+        window.animatePanelTransition = function animatePanelTransition(panelEl) {
+          if (!panelEl) return;
+          const rawId = (panelEl.id || "").replace(/^view-/, "");
+          const nextIdx = MAIN_TAB_ORDER.indexOf(rawId);
+          const goRight = nextIdx === -1 || nextIdx >= currentMainTabIndex;
+          if (nextIdx !== -1) currentMainTabIndex = nextIdx;
+
+          panelEl.classList.remove("motion-enter", "drawer-enter-right", "drawer-enter-left");
+          requestAnimationFrame(() => {
+            panelEl.classList.add("motion-enter", goRight ? "drawer-enter-right" : "drawer-enter-left");
+          });
+        };
+
+        window.animateDetailTabDrawer = function animateDetailTabDrawer(tabKey) {
+          const content = document.getElementById("detailTabContent");
+          if (!content) return;
+          const nextIdx = DETAIL_TAB_ORDER.indexOf(tabKey);
+          const goRight = nextIdx === -1 || nextIdx >= currentDetailTabIndex;
+          if (nextIdx !== -1) currentDetailTabIndex = nextIdx;
+
+          content.classList.remove("drawer-pane-right", "drawer-pane-left");
+          requestAnimationFrame(() => {
+            content.classList.add(goRight ? "drawer-pane-right" : "drawer-pane-left");
+          });
+        };
+
+        document.addEventListener("click", (e) => {
+          const dtabBtn = e.target.closest("#detailTabs [data-dtab]");
+          if (!dtabBtn) return;
+          const key = dtabBtn.getAttribute("data-dtab");
+          requestAnimationFrame(() => window.animateDetailTabDrawer(key));
+        });
+
+        const origOpenVehicleDetail = window.openVehicleDetail;
+        if (typeof origOpenVehicleDetail === "function") {
+          window.openVehicleDetail = function wrappedOpenVehicleDetail(vehicleId) {
+            currentDetailTabIndex = 0;
+            const res = origOpenVehicleDetail.apply(this, arguments);
+            requestAnimationFrame(() => window.animateDetailTabDrawer("overview"));
+            return res;
+          };
+        }
+      })();
+
     })();
   </script>
 </body>
