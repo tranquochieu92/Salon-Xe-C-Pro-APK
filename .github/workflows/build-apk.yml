@@ -39,6 +39,144 @@ jobs:
           if [ -f "assets/icon.png" ]; then
             npx capacitor-assets generate --android
           fi
+
+          # Cấu hình hiển thị Fullscreen / Edge-to-Edge (ẩn thanh trạng thái & tràn vùng tai thỏ)
+          python3 - << 'EOF'
+          import os, re, glob
+
+          # 1. Cập nhật styles.xml để bật shortEdges & trong suốt thanh hệ thống
+          styles_path = "android/app/src/main/res/values/styles.xml"
+          if os.path.exists(styles_path):
+              with open(styles_path, "r", encoding="utf-8") as f:
+                  xml = f.read()
+              cutout_items = '''
+                  <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+                  <item name="android:statusBarColor">@android:color/transparent</item>
+                  <item name="android:navigationBarColor">@android:color/transparent</item>
+                  <item name="android:windowTranslucentStatus">false</item>
+              '''
+              if "windowLayoutInDisplayCutoutMode" not in xml:
+                  xml = xml.replace("</style>", cutout_items + "
+    </style>", 1)
+                  with open(styles_path, "w", encoding="utf-8") as f:
+                      f.write(xml)
+
+          # 2. Cập nhật MainActivity (Java hoặc Kotlin) để bật Edge-to-Edge & ẩn thanh trạng thái
+          for ma_path in glob.glob("android/app/src/main/java/**/MainActivity.*", recursive=True):
+              with open(ma_path, "r", encoding="utf-8") as f:
+                  code = f.read()
+              if "setDecorFitsSystemWindows" in code:
+                  continue
+
+              if ma_path.endswith(".java"):
+                  imports = (
+                      "import android.os.Build;
+"
+                      "import android.os.Bundle;
+"
+                      "import android.view.WindowManager;
+"
+                      "import androidx.core.view.WindowCompat;
+"
+                      "import androidx.core.view.WindowInsetsCompat;
+"
+                      "import androidx.core.view.WindowInsetsControllerCompat;
+"
+                  )
+                  code = re.sub(r"(package\s+[\w\.]+;\s*)", r" 
+" + imports, code, count=1)
+                  fullscreen_snippet = '''
+                  WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                      WindowManager.LayoutParams lp = getWindow().getAttributes();
+                      lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                      getWindow().setAttributes(lp);
+                  }
+                  WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                  if (controller != null) {
+                      controller.hide(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.navigationBars());
+                      controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                  }
+                  '''
+                  if "super.onCreate(savedInstanceState);" in code:
+                      code = code.replace(
+                          "super.onCreate(savedInstanceState);",
+                          "super.onCreate(savedInstanceState);
+" + fullscreen_snippet,
+                          1
+                      )
+                  else:
+                      on_create_method = (
+                          "
+    @Override
+"
+                          "    public void onCreate(Bundle savedInstanceState) {
+"
+                          "        super.onCreate(savedInstanceState);
+"
+                          + fullscreen_snippet +
+                          "    }
+"
+                      )
+                      code = re.sub(r"(\{\s*)$", r" " + on_create_method, code.rstrip()[:-1], count=1) + "
+}
+"
+                  with open(ma_path, "w", encoding="utf-8") as f:
+                      f.write(code)
+
+              elif ma_path.endswith(".kt"):
+                  imports = (
+                      "import android.os.Build
+"
+                      "import android.os.Bundle
+"
+                      "import android.view.WindowManager
+"
+                      "import androidx.core.view.WindowCompat
+"
+                      "import androidx.core.view.WindowInsetsCompat
+"
+                      "import androidx.core.view.WindowInsetsControllerCompat
+"
+                  )
+                  code = re.sub(r"(package\s+[\w\.]+)", r" 
+
+" + imports, code, count=1)
+                  fullscreen_snippet = '''
+                  WindowCompat.setDecorFitsSystemWindows(window, false)
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                      val lp = window.attributes
+                      lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                      window.attributes = lp
+                  }
+                  val controller = WindowCompat.getInsetsController(window, window.decorView)
+                  controller.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
+                  controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                  '''
+                  if "super.onCreate(savedInstanceState)" in code:
+                      code = code.replace(
+                          "super.onCreate(savedInstanceState)",
+                          "super.onCreate(savedInstanceState)
+" + fullscreen_snippet,
+                          1
+                      )
+                  else:
+                      on_create_method = (
+                          "
+    override fun onCreate(savedInstanceState: Bundle?) {
+"
+                          "        super.onCreate(savedInstanceState)
+"
+                          + fullscreen_snippet +
+                          "    }
+"
+                      )
+                      code = code.rstrip()[:-1] + on_create_method + "}
+"
+                  with open(ma_path, "w", encoding="utf-8") as f:
+                      f.write(code)
+          EOF
+
           npx cap sync android
           cd android
           chmod +x gradlew
